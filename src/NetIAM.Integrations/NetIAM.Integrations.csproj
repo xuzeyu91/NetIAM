@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\NetIAM.Domain\NetIAM.Domain.csproj" />
+    <ProjectReference Include="..\NetIAM.Connectors\NetIAM.Connectors.csproj" />
   </ItemGroup>
 
   <ItemGroup>

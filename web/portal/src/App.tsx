@@ -165,6 +165,7 @@ async function requestJson<T>(context: RequestContext, path: string, options?: R
   const response = await fetch(`${normalizeBaseUrl(context.portalBase)}${path}`, {
     ...options,
     headers,
+    credentials: 'include',
   })
   const responseText = await response.text()
   if (!response.ok) {
@@ -220,6 +221,11 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+  const [authenticated, setAuthenticated] = useState(false)
+  const [authMode, setAuthMode] = useState<'password' | 'otp' | 'recover'>('password')
+  const [loginForm, setLoginForm] = useState({ username: '', password: '', otp: '', token: '', newPassword: '' })
+  const [otpCode, setOtpCode] = useState('')
+  const [resetToken, setResetToken] = useState('')
 
   const canBind = useMemo(() => {
     return callbackResult?.status === 'pending_binding' && !!callbackResult.thirdPartyUserId
@@ -249,6 +255,7 @@ function App() {
       setBindings(nextBindings)
       setAuditEntries(nextAuditEntries)
       setSessions(nextSessions)
+      setAuthenticated(true)
     } catch (requestError) {
       setError(resolveError(requestError, 'Portal data failed to load.'))
     } finally {
@@ -260,6 +267,117 @@ function App() {
     void loadPortalData()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  async function login(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setLoading(true)
+    setError('')
+    setMessage('')
+    try {
+      await requestJson<{ sessionId: string }>(context, '/api/portal/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ username: loginForm.username, password: loginForm.password }),
+      })
+      setLoginForm((current) => ({ ...current, password: '' }))
+      setMessage('Signed in.')
+      await loadPortalData(context)
+    } catch (requestError) {
+      setError(resolveError(requestError, 'Sign in failed.'))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  async function logout() {
+    setLoading(true)
+    try {
+      await requestJson(context, '/api/portal/auth/logout', { method: 'POST' })
+      setAuthenticated(false)
+      setProfile(null)
+      setMessage('Signed out.')
+    } catch (requestError) {
+      setError(resolveError(requestError, 'Sign out failed.'))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  async function sendOtp() {
+    setLoading(true)
+    setError('')
+    try {
+      const result = await requestJson<{ code?: string }>(context, '/api/portal/auth/otp/send', {
+        method: 'POST',
+        body: JSON.stringify({ username: loginForm.username }),
+      })
+      setOtpCode(result.code ?? '')
+      setMessage(result.code ? 'OTP issued (development mode).' : 'OTP sent.')
+    } catch (requestError) {
+      setError(resolveError(requestError, 'OTP request failed.'))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  async function verifyOtp(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setLoading(true)
+    setError('')
+    try {
+      await requestJson(context, '/api/portal/auth/otp/verify', {
+        method: 'POST',
+        body: JSON.stringify({ username: loginForm.username, code: loginForm.otp }),
+      })
+      setOtpCode('')
+      setMessage('Signed in with OTP.')
+      await loadPortalData(context)
+    } catch (requestError) {
+      setError(resolveError(requestError, 'OTP verification failed.'))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  async function requestReset() {
+    setLoading(true)
+    setError('')
+    try {
+      const result = await requestJson<{ token?: string }>(context, '/api/portal/auth/forgot-password', {
+        method: 'POST',
+        body: JSON.stringify({ username: loginForm.username }),
+      })
+      setResetToken(result.token ?? '')
+      setMessage(result.token ? 'Reset token issued (development mode).' : 'Reset link sent.')
+    } catch (requestError) {
+      setError(resolveError(requestError, 'Password reset request failed.'))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  async function resetPassword(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setLoading(true)
+    setError('')
+    try {
+      await requestJson(context, '/api/portal/auth/reset-password', {
+        method: 'POST',
+        body: JSON.stringify({
+          username: loginForm.username,
+          token: loginForm.token || resetToken,
+          newPassword: loginForm.newPassword,
+        }),
+      })
+      setLoginForm((current) => ({ ...current, token: '', newPassword: '' }))
+      setResetToken('')
+      setAuthMode('password')
+      setMessage('Password reset. You can sign in now.')
+    } catch (requestError) {
+      setError(resolveError(requestError, 'Password reset failed.'))
+    } finally {
+      setLoading(false)
+    }
+  }
 
   function saveContext(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -427,6 +545,11 @@ function App() {
         <button type="button" className="secondary" disabled={loading} onClick={() => void loadPortalData()}>
           Refresh
         </button>
+        {authenticated && (
+          <button type="button" className="secondary" disabled={loading} onClick={() => void logout()}>
+            Sign out
+          </button>
+        )}
       </header>
 
       <form className="context-strip" onSubmit={saveContext}>
@@ -471,6 +594,61 @@ function App() {
         </button>
       </form>
 
+      {!authenticated && (
+        <section className="panel login-panel">
+          <div className="panel-title">
+            <h2>Sign in to NetIAM Portal</h2>
+            <span>{context.tenantId}</span>
+          </div>
+          <div className="tabs" aria-label="Authentication mode">
+            <button type="button" className={authMode === 'password' ? 'active' : ''} onClick={() => setAuthMode('password')}>Password</button>
+            <button type="button" className={authMode === 'otp' ? 'active' : ''} onClick={() => setAuthMode('otp')}>OTP</button>
+            <button type="button" className={authMode === 'recover' ? 'active' : ''} onClick={() => setAuthMode('recover')}>Forgot password</button>
+          </div>
+          <label>
+            Username or email
+            <input value={loginForm.username} onChange={(event) => setLoginForm({ ...loginForm, username: event.target.value })} required />
+          </label>
+          {authMode === 'password' && (
+            <form onSubmit={login}>
+              <label>
+                Password
+                <input type="password" value={loginForm.password} onChange={(event) => setLoginForm({ ...loginForm, password: event.target.value })} required />
+              </label>
+              <button type="submit" disabled={loading}>Sign in</button>
+            </form>
+          )}
+          {authMode === 'otp' && (
+            <form onSubmit={verifyOtp}>
+              <button type="button" disabled={loading} onClick={() => void sendOtp()}>Send OTP</button>
+              {otpCode && <p className="hint">Development OTP: <strong>{otpCode}</strong></p>}
+              <label>
+                OTP code
+                <input value={loginForm.otp} onChange={(event) => setLoginForm({ ...loginForm, otp: event.target.value })} required />
+              </label>
+              <button type="submit" disabled={loading}>Verify OTP</button>
+            </form>
+          )}
+          {authMode === 'recover' && (
+            <form onSubmit={resetPassword}>
+              <button type="button" disabled={loading} onClick={() => void requestReset()}>Request reset</button>
+              {resetToken && <p className="hint">Development reset token: <code>{resetToken}</code></p>}
+              <label>
+                Reset token
+                <input value={loginForm.token || resetToken} onChange={(event) => setLoginForm({ ...loginForm, token: event.target.value })} required />
+              </label>
+              <label>
+                New password
+                <input type="password" value={loginForm.newPassword} onChange={(event) => setLoginForm({ ...loginForm, newPassword: event.target.value })} required />
+              </label>
+              <button type="submit" disabled={loading}>Reset password</button>
+            </form>
+          )}
+        </section>
+      )}
+
+      {authenticated && (
+      <>
       <nav className="tabs" aria-label="Portal navigation">
         {[
           ['applications', 'Applications'],
@@ -758,6 +936,8 @@ function App() {
             </div>
           )}
         </section>
+      )}
+      </>
       )}
     </main>
   )

@@ -90,6 +90,10 @@ public sealed class UsersController(
 
     [HttpPut("{id}")]
     [RequirePermission("user.write")]
+[HttpPut("/api/v1/account/user/disable/{id}")]
+[HttpPut("/api/v1/account/user/enable/{id}")]
+[HttpPut("/api/v1/account/user/reset_password")]
+[HttpPut("/api/v1/account/user/unlock/{id}")]
     public async Task<IActionResult> Update(string id, [FromBody] UpdateUserRequest request, CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();

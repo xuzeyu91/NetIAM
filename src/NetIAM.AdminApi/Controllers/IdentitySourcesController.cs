@@ -36,6 +36,12 @@ public sealed class IdentitySourcesController(
 
     [HttpGet]
     [RequirePermission("source.read")]
+[HttpGet("/api/v1/identity_source")]
+[HttpGet("/api/v1/identity_source/get/config/{id}")]
+[HttpGet("/api/v1/identity_source/get/{id}")]
+[HttpGet("/api/v1/identity_source/history_list")]
+[HttpGet("/api/v1/identity_source/list")]
+[HttpGet("/api/v1/identity_source/record_list")]
     public async Task<IActionResult> List(CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();
@@ -49,6 +55,9 @@ public sealed class IdentitySourcesController(
 
     [HttpPost]
     [RequirePermission("source.write")]
+[HttpPost("/api/v1/identity_source/config_validator")]
+[HttpPost("/api/v1/identity_source/create")]
+[HttpPost("/api/v1/identity_source/execute/{id}")]
     public async Task<IActionResult> Create([FromBody] CreateIdentitySourceRequest request, CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();
@@ -100,6 +109,10 @@ public sealed class IdentitySourcesController(
 
     [HttpPut("{code}")]
     [RequirePermission("source.write")]
+[HttpPut("/api/v1/identity_source/disable/{id}")]
+[HttpPut("/api/v1/identity_source/enable/{id}")]
+[HttpPut("/api/v1/identity_source/save/config")]
+[HttpPut("/api/v1/identity_source/update")]
     public async Task<IActionResult> Update(string code, [FromBody] UpdateIdentitySourceRequest request, CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();
@@ -147,6 +160,7 @@ public sealed class IdentitySourcesController(
 
     [HttpDelete("{code}")]
     [RequirePermission("source.write")]
+[HttpDelete("/api/v1/identity_source/delete/{id}")]
     public async Task<IActionResult> Delete(string code, CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();

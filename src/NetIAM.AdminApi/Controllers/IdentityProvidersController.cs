@@ -207,6 +207,55 @@ public sealed class IdentityProvidersController(
                 }
 
                 break;
+            case ExternalProviderType.GitHub:
+            case ExternalProviderType.Gitee:
+                if (!HasAnyNonEmpty(config, "clientId", "appId"))
+                {
+                    error = $"{providerType} config requires clientId (or appId).";
+                    return false;
+                }
+
+                if (!HasAnyNonEmpty(config, "clientSecret", "appSecret"))
+                {
+                    error = $"{providerType} config requires clientSecret (or appSecret).";
+                    return false;
+                }
+
+                break;
+            case ExternalProviderType.QQ:
+                if (!HasAnyNonEmpty(config, "appId", "clientId") || !HasAnyNonEmpty(config, "appKey", "clientSecret", "appSecret"))
+                {
+                    error = "QQ config requires appId and appKey.";
+                    return false;
+                }
+
+                break;
+            case ExternalProviderType.WeChat:
+                if (!HasAnyNonEmpty(config, "appId", "clientId") || !HasAnyNonEmpty(config, "appSecret", "secret", "clientSecret"))
+                {
+                    error = "WeChat config requires appId and appSecret.";
+                    return false;
+                }
+
+                break;
+            case ExternalProviderType.Alipay:
+                if (!HasAnyNonEmpty(config, "appId", "clientId"))
+                {
+                    error = "Alipay config requires appId.";
+                    return false;
+                }
+
+                if (!HasAnyNonEmpty(config, "privateKeyPem", "privateKey", "appPrivateKey"))
+                {
+                    error = "Alipay config requires privateKeyPem.";
+                    return false;
+                }
+
+                break;
+            case ExternalProviderType.Mail:
+            case ExternalProviderType.Sms:
+                // Code-based providers only need optional loginUrl/codeLifetimeSeconds settings.
+                break;
             default:
                 error = $"Unsupported provider type: {providerType}.";
                 return false;

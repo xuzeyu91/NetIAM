@@ -11,7 +11,8 @@ public sealed class OidcBootstrapController(IOpenIddictApplicationManager applic
         string ClientId,
         string ClientSecret,
         string DisplayName,
-        string[] RedirectUris);
+        string[] RedirectUris,
+        string[]? PostLogoutRedirectUris = null);
 
     [HttpPost("clients")]
     public async Task<IActionResult> CreateClient([FromBody] CreateClientRequest request, CancellationToken cancellationToken)
@@ -52,6 +53,11 @@ public sealed class OidcBootstrapController(IOpenIddictApplicationManager applic
         foreach (var redirectUri in request.RedirectUris.Where(x => !string.IsNullOrWhiteSpace(x)))
         {
             descriptor.RedirectUris.Add(new Uri(redirectUri, UriKind.Absolute));
+        }
+
+        foreach (var logoutUri in (request.PostLogoutRedirectUris ?? []).Where(x => !string.IsNullOrWhiteSpace(x)))
+        {
+            descriptor.PostLogoutRedirectUris.Add(new Uri(logoutUri, UriKind.Absolute));
         }
 
         await applicationManager.CreateAsync(descriptor, cancellationToken);

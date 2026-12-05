@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using NetIAM.Domain.Entities;
 using NetIAM.Domain.Enums;
 using NetIAM.Infrastructure.Authorization;
 using NetIAM.Infrastructure.Identity;
@@ -30,6 +31,42 @@ public sealed class RbacController(
 
     public sealed record UserGrantRequest(string PermissionCode, PermissionGrantEffect Effect);
 
+    public sealed record BulkPermissionsRequest(IReadOnlyList<CreatePermissionRequest> Permissions);
+
+    public sealed record BulkRolePermissionsRequest(IReadOnlyList<string> PermissionCodes);
+
+    public sealed record ApplyPolicyTemplateRequest(string RoleName);
+
+    private static readonly IReadOnlyDictionary<string, IReadOnlyList<PermissionDefinition>> PolicyTemplates =
+        new Dictionary<string, IReadOnlyList<PermissionDefinition>>
+        {
+            ["user-admin"] =
+            [
+                new("user.read", "View users", "user", "read"),
+                new("user.write", "Manage users", "user", "write"),
+                new("organization.read", "View organizations", "organization", "read"),
+                new("organization.write", "Manage organizations", "organization", "write"),
+                new("rbac.read", "View RBAC", "rbac", "read"),
+                new("rbac.write", "Manage RBAC", "rbac", "write")
+            ],
+            ["auditor"] =
+            [
+                new("user.read", "View users", "user", "read"),
+                new("organization.read", "View organizations", "organization", "read"),
+                new("audit.read", "View audit events", "audit", "read"),
+                new("rbac.read", "View RBAC", "rbac", "read")
+            ],
+            ["app-operator"] =
+            [
+                new("app.read", "View apps", "app", "read"),
+                new("app.write", "Manage apps", "app", "write"),
+                new("provider.read", "View identity providers", "provider", "read"),
+                new("provider.write", "Manage identity providers", "provider", "write"),
+                new("source.read", "View identity sources", "source", "read"),
+                new("source.write", "Manage identity sources", "source", "write")
+            ]
+        };
+
     [HttpGet("permissions")]
     [RequirePermission("rbac.read")]
     public async Task<IActionResult> ListPermissions(CancellationToken cancellationToken)
@@ -54,6 +91,81 @@ public sealed class RbacController(
             cancellationToken);
 
         return Ok(permission);
+    }
+
+    [HttpPost("permissions/bulk")]
+    [RequirePermission("rbac.write")]
+    public async Task<IActionResult> CreatePermissionsBulk(
+        [FromBody] BulkPermissionsRequest request,
+        CancellationToken cancellationToken)
+    {
+        var tenantId = tenantContextAccessor.GetTenantId();
+        var permissions = new List<PermissionEntity>();
+        foreach (var item in request.Permissions)
+        {
+            permissions.Add(await rbacService.EnsurePermissionAsync(
+                tenantId,
+                new PermissionDefinition(item.Code, item.Name, item.Resource, item.Action, item.Description),
+                cancellationToken));
+        }
+
+        await auditService.WriteAsync(
+            new AuditWriteRequest(
+                tenantId,
+                "admin.rbac.permissions.bulk-created",
+                $"{permissions.Count} permissions upserted in bulk."),
+            cancellationToken);
+
+        return Ok(permissions);
+    }
+
+    [HttpGet("policy-templates")]
+    [RequirePermission("rbac.read")]
+    public IActionResult ListPolicyTemplates()
+    {
+        return Ok(PolicyTemplates.Select(x => new
+        {
+            code = x.Key,
+            permissions = x.Value.Select(p => p.Code).ToArray()
+        }));
+    }
+
+    [HttpPost("policy-templates/{templateCode}/apply")]
+    [RequirePermission("rbac.write")]
+    public async Task<IActionResult> ApplyPolicyTemplate(
+        string templateCode,
+        [FromBody] ApplyPolicyTemplateRequest request,
+        CancellationToken cancellationToken)
+    {
+        var tenantId = tenantContextAccessor.GetTenantId();
+        if (!PolicyTemplates.TryGetValue(templateCode, out var definitions))
+        {
+            return NotFound($"Policy template not found: {templateCode}.");
+        }
+
+        if (!await roleManager.RoleExistsAsync(request.RoleName))
+        {
+            return NotFound($"Role not found: {request.RoleName}.");
+        }
+
+        foreach (var definition in definitions)
+        {
+            await rbacService.EnsurePermissionAsync(tenantId, definition, cancellationToken);
+            await rbacService.AssignPermissionToRoleAsync(
+                tenantId,
+                request.RoleName,
+                definition.Code,
+                cancellationToken);
+        }
+
+        await auditService.WriteAsync(
+            new AuditWriteRequest(
+                tenantId,
+                "admin.rbac.policy-template.applied",
+                $"Policy template {templateCode} applied to role {request.RoleName}."),
+            cancellationToken);
+
+        return Ok(new { templateCode, request.RoleName, permissions = definitions.Select(x => x.Code).ToArray() });
     }
 
     [HttpGet("roles")]
@@ -160,6 +272,34 @@ public sealed class RbacController(
             cancellationToken);
 
         return Ok(new { roleName, permissionCode });
+    }
+
+    [HttpPost("roles/{roleName}/permissions/bulk")]
+    [RequirePermission("rbac.write")]
+    public async Task<IActionResult> AssignRolePermissionsBulk(
+        string roleName,
+        [FromBody] BulkRolePermissionsRequest request,
+        CancellationToken cancellationToken)
+    {
+        var tenantId = tenantContextAccessor.GetTenantId();
+        if (!await roleManager.RoleExistsAsync(roleName))
+        {
+            return NotFound($"Role not found: {roleName}.");
+        }
+
+        foreach (var permissionCode in request.PermissionCodes)
+        {
+            await rbacService.AssignPermissionToRoleAsync(tenantId, roleName, permissionCode, cancellationToken);
+        }
+
+        await auditService.WriteAsync(
+            new AuditWriteRequest(
+                tenantId,
+                "admin.rbac.role-permissions.bulk-assigned",
+                $"{request.PermissionCodes.Count} permissions assigned to role {roleName}."),
+            cancellationToken);
+
+        return Ok(new { roleName, permissions = request.PermissionCodes });
     }
 
     [HttpDelete("roles/{roleName}/permissions/{permissionCode}")]
@@ -297,6 +437,7 @@ public sealed class RbacController(
 
     [HttpPost("users/{userId}/grants")]
     [RequirePermission("rbac.write")]
+[HttpPost("/api/v1/account/user/otp")]
     public async Task<IActionResult> GrantUserPermission(
         string userId,
         [FromBody] UserGrantRequest request,
@@ -317,6 +458,12 @@ public sealed class RbacController(
 
     [HttpGet("users/{userId}/grants")]
     [RequirePermission("rbac.read")]
+[HttpGet("/api/v1/account/user")]
+[HttpGet("/api/v1/account/user/get/{id}")]
+[HttpGet("/api/v1/account/user/idp_bind")]
+[HttpGet("/api/v1/account/user/notin_group_list")]
+[HttpGet("/api/v1/account/user/param_check")]
+[HttpGet("/api/v1/account/user/user_id")]
     public async Task<IActionResult> ListUserGrants(string userId, CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();

@@ -21,11 +21,13 @@ public sealed class ExternalAuthController(
     IExternalAuthStateStore authStateStore,
     IAccountBindingService accountBindingService,
     ITenantContextAccessor tenantContextAccessor,
-    IAuditService auditService) : ControllerBase
+    IAuditService auditService,
+    IPortalSignInService portalSignInService) : ControllerBase
 {
     public sealed record BindRequest(string ThirdPartyUserId, string Username, string Password);
 
     [HttpGet("authn/{provider}/{code}")]
+[HttpGet("/authn/hot_provider")]
     public async Task<IActionResult> AuthorizeEntry(
         string provider,
         string code,
@@ -59,6 +61,7 @@ public sealed class ExternalAuthController(
     }
 
     [HttpGet("login/{provider}/{code}")]
+[HttpGet("/{code}")]
     public async Task<IActionResult> Callback(
         string provider,
         string code,
@@ -67,6 +70,7 @@ public sealed class ExternalAuthController(
         [FromQuery(Name = "auth_code")] string? authCodeSnakeCase,
         [FromQuery] string? codeValue,
         [FromQuery(Name = "code")] string? oauthCode,
+        [FromQuery(Name = "login_hint")] string? loginHint,
         CancellationToken cancellationToken = default)
     {
         var tenantId = tenantContextAccessor.GetTenantId();
@@ -94,7 +98,7 @@ public sealed class ExternalAuthController(
 
         var handler = providerFactory.Resolve(providerType);
         var callbackUri = $"{Request.Scheme}://{Request.Host}/login/{provider}/{code}";
-        var callback = new ExternalAuthCallback(tenantId, code, authorizationCode, state, callbackUri);
+        var callback = new ExternalAuthCallback(tenantId, code, authorizationCode, state, callbackUri, loginHint);
         var token = await handler.ExchangeTokenAsync(providerEntity, callback, cancellationToken);
         var profile = await handler.GetUserProfileAsync(providerEntity, token, cancellationToken);
 
@@ -105,6 +109,17 @@ public sealed class ExternalAuthController(
             cancellationToken);
 
         var sessionId = Guid.NewGuid().ToString("N");
+        if (bindResult.Status != AccountBindingStatus.PendingBinding && !string.IsNullOrWhiteSpace(bindResult.UserId))
+        {
+            var portalUser = await dbContext.Users.FirstOrDefaultAsync(
+                x => x.Id == bindResult.UserId && x.TenantId == tenantId && !x.IsDeleted,
+                cancellationToken);
+            if (portalUser is not null)
+            {
+                await portalSignInService.SignInAsync(HttpContext, tenantId, portalUser, sessionId);
+            }
+        }
+
         await auditService.WriteAsync(
             new AuditWriteRequest(
                 tenantId,
@@ -140,6 +155,11 @@ public sealed class ExternalAuthController(
     }
 
     [HttpPost("login/bind")]
+[HttpPost("/api/v1/account/prepare_change_email")]
+[HttpPost("/api/v1/account/prepare_change_password")]
+[HttpPost("/api/v1/account/prepare_change_phone")]
+[HttpPost("/api/v1/prepare_change_email")]
+[HttpPost("/api/v1/prepare_change_phone")]
     public async Task<IActionResult> Bind([FromBody] BindRequest request, CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();
@@ -206,6 +226,13 @@ public sealed class ExternalAuthController(
             "wechatwork" => ExternalProviderType.WeCom,
             "wechat_work" => ExternalProviderType.WeCom,
             "wechatwork_oauth" => ExternalProviderType.WeCom,
+            "alipay" => ExternalProviderType.Alipay,
+            "gitee" => ExternalProviderType.Gitee,
+            "github" => ExternalProviderType.GitHub,
+            "mail" => ExternalProviderType.Mail,
+            "qq" => ExternalProviderType.QQ,
+            "sms" => ExternalProviderType.Sms,
+            "wechat" => ExternalProviderType.WeChat,
             _ => throw new InvalidOperationException($"Unsupported provider type: {provider}.")
         };
     }

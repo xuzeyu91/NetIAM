@@ -47,6 +47,24 @@ flowchart LR
   - periodic pull sync from configured identity sources
   - sync history and records persistence
 
+## Reusable Integration Core (NuGet)
+
+`NetIAM.Connectors` is a standalone class library that holds the provider-facing IAM
+integration logic and is the NuGet-packable deliverable of this repository. It has no
+dependency on `NetIAM.Domain`, EF Core or any host project.
+
+- `Abstractions`: `IExternalAuthConnector` / `IDirectorySyncConnector` + factories
+- `Models` / `Configuration`: provider-agnostic DTOs and JSON-backed settings
+- `Providers`: DingTalk / Feishu / WeCom SSO and directory sync connectors
+- `Internal`: config parsing and outbound HTTP governance (retry/backoff/Retry-After/rate limit)
+- `Services`: factories and eIAM-style `AccountBindingPolicy`
+- `ConnectorServiceCollectionExtensions.AddNetIamConnectors()`: typed HttpClient registration
+
+`NetIAM.Integrations` is now a thin adapter: it translates `IdentityProviderEntity` /
+`IdentitySourceEntity` and domain contracts to the package types, so the existing host APIs
+(`IExternalAuthProviderHandler`, `IDirectorySyncProvider`, `IDirectorySyncProviderFactory`)
+remain unchanged for `NetIAM.PortalApi`, `NetIAM.Infrastructure` and `NetIAM.SyncWorker`.
+
 ## Domain Mapping (from eiam)
 
 - `IdentityProviderEntity` and `IdentitySourceEntity` are separated

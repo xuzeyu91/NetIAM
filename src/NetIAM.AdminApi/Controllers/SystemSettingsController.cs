@@ -44,6 +44,26 @@ public sealed class SystemSettingsController(
 
     [HttpGet("message")]
     [RequirePermission("setting.read")]
+[HttpDelete("/api/v1/setting/delete/{id}")]
+[HttpGet("/api/v1/setting")]
+[HttpGet("/api/v1/setting/get/{id}")]
+[HttpGet("/api/v1/setting/get_location")]
+[HttpGet("/api/v1/setting/list")]
+[HttpGet("/api/v1/setting/param_check")]
+[HttpGet("/api/v1/setting/security")]
+[HttpGet("/api/v1/setting/security/basic/config")]
+[HttpGet("/api/v1/setting/security/config")]
+[HttpGet("/api/v1/setting/security/weak_password_lib")]
+[HttpGet("/api/v1/setting/test")]
+[HttpGet("/api/v1/setting/{type}")]
+[HttpGet("/api/v1/storage")]
+[HttpGet("/api/v1/storage/get")]
+[HttpGet("/config")]
+[HttpPost("/api/v1/setting/create")]
+[HttpPost("/api/v1/setting/save")]
+[HttpPost("/api/v1/setting/security/basic/save")]
+[HttpPost("/api/v1/setting/security/save")]
+[HttpPost("/api/v1/storage/upload")]
     public async Task<IActionResult> GetMessageSettings(CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();
@@ -53,6 +73,13 @@ public sealed class SystemSettingsController(
 
     [HttpPut("message")]
     [RequirePermission("setting.write")]
+[HttpPut("/api/v1/setting/disable")]
+[HttpPut("/api/v1/setting/disable/{id}")]
+[HttpPut("/api/v1/setting/disable_custom/{type}")]
+[HttpPut("/api/v1/setting/enable/{id}")]
+[HttpPut("/api/v1/setting/reset_password")]
+[HttpPut("/api/v1/setting/save_custom/{type}")]
+[HttpPut("/api/v1/setting/update")]
     public async Task<IActionResult> UpdateMessageSettings([FromBody] MessageSettings request, CancellationToken cancellationToken)
     {
         var validationError = ValidateMessage(request);
@@ -71,6 +98,7 @@ public sealed class SystemSettingsController(
 
     [HttpGet("storage")]
     [RequirePermission("setting.read")]
+[HttpGet("/api/v1/setting/config")]
     public async Task<IActionResult> GetStorageSettings(CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();

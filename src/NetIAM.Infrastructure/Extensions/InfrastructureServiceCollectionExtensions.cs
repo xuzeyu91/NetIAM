@@ -52,6 +52,7 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddScoped<ISystemSettingStore, SystemSettingStore>();
         services.AddScoped<ISessionRevocationService, SessionRevocationService>();
         services.AddScoped<ISessionTerminationService, SessionTerminationService>();
+        services.AddScoped<IAppSsoService, AppSsoService>();
         services.AddScoped<IAuthorizationHandler, RbacPermissionAuthorizationHandler>();
         services.AddSingleton<IAuthorizationPolicyProvider, RbacPermissionPolicyProvider>();
         services.AddScoped<INetIamDataSeeder, NetIamDataSeeder>();

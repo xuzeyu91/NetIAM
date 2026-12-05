@@ -29,6 +29,15 @@ public sealed class AppAccessPoliciesController(
 
     [HttpGet]
     [RequirePermission("access-policy.read")]
+[HttpGet("/api/v1/app")]
+[HttpGet("/api/v1/app/count")]
+[HttpGet("/api/v1/app/form_schema")]
+[HttpGet("/api/v1/app/get/config/{appId}")]
+[HttpGet("/api/v1/app/get/{id}")]
+[HttpGet("/api/v1/app/list")]
+[HttpGet("/api/v1/app/{appId}")]
+[HttpGet("/api/v1/app/{id}/app_list")]
+[HttpGet("/app/visit_rank")]
     public async Task<IActionResult> List([FromQuery] string? appId, CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();
@@ -92,6 +101,7 @@ public sealed class AppAccessPoliciesController(
 
     [HttpPost]
     [RequirePermission("access-policy.write")]
+[HttpPost("/api/v1/app/create")]
     public async Task<IActionResult> Create([FromBody] CreateAppAccessPolicyRequest request, CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();
@@ -137,6 +147,12 @@ public sealed class AppAccessPoliciesController(
 
     [HttpPut("{id}")]
     [RequirePermission("access-policy.write")]
+[HttpPut("/api/v1/app/activate_default/{id}")]
+[HttpPut("/api/v1/app/deactivate_default/{id}")]
+[HttpPut("/api/v1/app/disable/{id}")]
+[HttpPut("/api/v1/app/enable/{id}")]
+[HttpPut("/api/v1/app/save/config")]
+[HttpPut("/api/v1/app/update")]
     public async Task<IActionResult> Update(string id, [FromBody] UpdateAppAccessPolicyRequest request, CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();
@@ -186,6 +202,8 @@ public sealed class AppAccessPoliciesController(
 
     [HttpDelete("{id}")]
     [RequirePermission("access-policy.write")]
+[HttpDelete("/api/v1/app/delete/{id}")]
+[HttpDelete("/api/v1/app/remove_association/{id}")]
     public async Task<IActionResult> Delete(string id, CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();

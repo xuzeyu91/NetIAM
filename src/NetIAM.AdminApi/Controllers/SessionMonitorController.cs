@@ -17,6 +17,10 @@ public sealed class SessionMonitorController(
 {
     [HttpGet]
     [RequirePermission("monitor.read")]
+[HttpDelete("/api/v1/session/remove")]
+[HttpGet("/api/v1/session")]
+[HttpGet("/api/v1/session/current_status")]
+[HttpGet("/api/v1/session/current_user")]
     public async Task<IActionResult> List([FromQuery] int take = 100, CancellationToken cancellationToken = default)
     {
         var tenantId = tenantContextAccessor.GetTenantId();

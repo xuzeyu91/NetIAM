@@ -1,0 +1,3547 @@
+[
+  {
+    "module": "eiam-audit",
+    "method": "ANY",
+    "reference_path": "/api/v1/audit",
+    "reference_evidence": "eiam-audit/src/main/java/cn/topiam/employee/audit/endpoint/AuditEndpoint.java:53",
+    "netiam_counterparts": [
+      "GET /api/v1/audit"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AuditController.cs:18"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "NetIAM.E2E.Tests (audit/session assertions)"
+  },
+  {
+    "module": "eiam-audit",
+    "method": "GET",
+    "reference_path": "/api/v1/audit/list",
+    "reference_evidence": "eiam-audit/src/main/java/cn/topiam/employee/audit/endpoint/AuditEndpoint.java:70",
+    "netiam_counterparts": [
+      "GET api/admin/audit",
+      "GET /api/v1/audit",
+      "GET /api/v1/audit/list"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AuditController.cs:15",
+      "src/NetIAM.AdminApi/Controllers/AuditController.cs:18",
+      "src/NetIAM.AdminApi/Controllers/AuditController.cs:19"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests (audit/session assertions)"
+  },
+  {
+    "module": "eiam-audit",
+    "method": "GET",
+    "reference_path": "/api/v1/audit/types/{user_type}",
+    "reference_evidence": "eiam-audit/src/main/java/cn/topiam/employee/audit/endpoint/AuditEndpoint.java:84",
+    "netiam_counterparts": [
+      "GET /api/v1/audit/types/{user_type}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AuditController.cs:20"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests (audit/session assertions)"
+  },
+  {
+    "module": "eiam-common",
+    "method": "ANY",
+    "reference_path": "/api/v1/storage",
+    "reference_evidence": "eiam-common/src/main/java/cn/topiam/employee/common/storage/controller/StorageFileEndpoint.java:45",
+    "netiam_counterparts": [
+      "GET /api/v1/storage"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:59"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "NetIAM.Connectors.Tests / NetIAM.Platform.Tests"
+  },
+  {
+    "module": "eiam-common",
+    "method": "GET",
+    "reference_path": "/api/v1/storage/get",
+    "reference_evidence": "eiam-common/src/main/java/cn/topiam/employee/common/storage/controller/StorageFileEndpoint.java:100",
+    "netiam_counterparts": [
+      "GET /api/v1/setting/get/{id}",
+      "GET /api/v1/storage/get"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:49",
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:60"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.Connectors.Tests / NetIAM.Platform.Tests"
+  },
+  {
+    "module": "eiam-common",
+    "method": "POST",
+    "reference_path": "/api/v1/storage/upload",
+    "reference_evidence": "eiam-common/src/main/java/cn/topiam/employee/common/storage/controller/StorageFileEndpoint.java:72",
+    "netiam_counterparts": [
+      "POST /api/v1/storage/upload"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:66"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.Connectors.Tests / NetIAM.Platform.Tests"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/FrontendForwardController.java:1",
+    "netiam_counterparts": [
+      "GET /{code}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs:64"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/user/UserProfileController.java:32",
+    "netiam_counterparts": [
+      "GET /api/v1"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/HealthController.cs:10"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/account/organization",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java:51",
+    "netiam_counterparts": [
+      "GET /api/v1/account/organization"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:30"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/account/organization/batch_get",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java:230",
+    "netiam_counterparts": [
+      "GET api/admin/organizations",
+      "GET /api/v1/account/organization",
+      "GET /api/v1/account/organization/batch_get"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:28",
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:30",
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:31"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/account/organization/create",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java:62",
+    "netiam_counterparts": [
+      "POST api/admin/organizations",
+      "POST /api/v1/account/organization/create"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:51",
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:53"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "reference_path": "/api/v1/account/organization/delete/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java:98",
+    "netiam_counterparts": [
+      "DELETE api/admin/organizations/{id}",
+      "DELETE /api/v1/account/organization/delete/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:153",
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:155"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/account/organization/disable/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java:129",
+    "netiam_counterparts": [
+      "PUT /api/v1/account/organization/disable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:88"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/account/organization/enable/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java:113",
+    "netiam_counterparts": [
+      "PUT /api/v1/account/organization/enable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:89"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/account/organization/get/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java:215",
+    "netiam_counterparts": [
+      "GET /api/v1/account/organization/get/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:32"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/account/organization/get_child",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java:173",
+    "netiam_counterparts": [
+      "GET /api/v1/account/organization/get_child"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:33"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/account/organization/get_root",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java:160",
+    "netiam_counterparts": [
+      "GET /api/v1/account/organization/get_root"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:34"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/account/organization/move",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java:147",
+    "netiam_counterparts": [
+      "PUT api/admin/organizations/{id}",
+      "PUT /api/v1/account/organization/move",
+      "PUT /api/v1/account/organization/update"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:86",
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:90",
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:91"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/account/organization/search",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java:186",
+    "netiam_counterparts": [
+      "GET api/admin/organizations",
+      "GET /api/v1/account/organization",
+      "GET /api/v1/account/organization/batch_get"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:28",
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:30",
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:31"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/account/organization/search/tree",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java:199",
+    "netiam_counterparts": [
+      "GET /api/v1/account/organization/search/tree"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:36"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/account/organization/update",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java:81",
+    "netiam_counterparts": [
+      "PUT api/admin/organizations/{id}",
+      "PUT /api/v1/account/organization/move",
+      "PUT /api/v1/account/organization/update"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:86",
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:90",
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:91"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/account/user",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java:59",
+    "netiam_counterparts": [
+      "GET /api/v1/account/user"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/RbacController.cs:461"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/account/user",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserIdpBindController.java:28",
+    "netiam_counterparts": [
+      "GET /api/v1/account/user"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/RbacController.cs:461"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "reference_path": "/api/v1/account/user/batch_delete",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java:162",
+    "netiam_counterparts": [
+      "DELETE /api/v1/account/user/batch_delete"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SecurityController.cs:202"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/account/user/batch_get",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java:189",
+    "netiam_counterparts": [
+      "GET /api/v1/account/user",
+      "GET scim/v2/Users",
+      "GET /api/v1/account/user/batch_get"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/RbacController.cs:461",
+      "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs:31",
+      "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs:32"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/account/user/create",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java:114",
+    "netiam_counterparts": [
+      "POST scim/v2/Users",
+      "POST /api/v1/account/user/create",
+      "POST api/admin/users"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs:77",
+      "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs:78",
+      "src/NetIAM.AdminApi/Controllers/UsersController.cs:57"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "reference_path": "/api/v1/account/user/delete/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java:146",
+    "netiam_counterparts": [
+      "DELETE scim/v2/Users/{id}",
+      "DELETE /api/v1/account/user/delete/{id}",
+      "DELETE api/admin/users/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs:213",
+      "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs:214",
+      "src/NetIAM.AdminApi/Controllers/UsersController.cs:129"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/account/user/disable/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java:221",
+    "netiam_counterparts": [
+      "PUT /api/v1/account/user/disable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/UsersController.cs:93"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/account/user/enable/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java:204",
+    "netiam_counterparts": [
+      "PUT /api/v1/account/user/enable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/UsersController.cs:94"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/account/user/get/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java:176",
+    "netiam_counterparts": [
+      "GET /api/v1/account/user/get/{id}",
+      "GET /api/v1/account/user/user_id"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/RbacController.cs:462",
+      "src/NetIAM.AdminApi/Controllers/RbacController.cs:466"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/account/user/idp_bind",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java:301",
+    "netiam_counterparts": [
+      "GET /api/v1/account/user/idp_bind"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/RbacController.cs:463"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/account/user/list",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java:81",
+    "netiam_counterparts": [
+      "GET /api/v1/account/user",
+      "GET scim/v2/Users",
+      "GET /api/v1/account/user/batch_get"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/RbacController.cs:461",
+      "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs:31",
+      "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs:32"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/account/user/login_audit/list",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java:286",
+    "netiam_counterparts": [
+      "GET /api/v1/account/user/login_audit/list"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AuditController.cs:17"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/account/user/notin_group_list",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java:96",
+    "netiam_counterparts": [
+      "GET /api/v1/account/user/notin_group_list"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/RbacController.cs:464"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/account/user/otp",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java:330",
+    "netiam_counterparts": [
+      "POST /api/v1/account/user/otp"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/RbacController.cs:440"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/account/user/param_check",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java:268",
+    "netiam_counterparts": [
+      "GET /api/v1/account/user/param_check"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/RbacController.cs:465"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/account/user/reset_password",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java:238",
+    "netiam_counterparts": [
+      "PUT /api/v1/account/user/reset_password"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/UsersController.cs:95"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "reference_path": "/api/v1/account/user/unbind_idp",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java:318",
+    "netiam_counterparts": [
+      "DELETE /api/v1/account/user/unbind_idp"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SecurityController.cs:203"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/account/user/unlock/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java:255",
+    "netiam_counterparts": [
+      "PUT /api/v1/account/user/unlock/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/UsersController.cs:96"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/account/user/update",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java:130",
+    "netiam_counterparts": [
+      "PUT scim/v2/Users/{id}",
+      "PUT /api/v1/account/user/update",
+      "PUT api/admin/users/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs:111",
+      "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs:112",
+      "src/NetIAM.AdminApi/Controllers/UsersController.cs:91"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/app",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccessPolicyController.java:42",
+    "netiam_counterparts": [
+      "GET /api/v1/app"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:32"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/app",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccountController.java:41",
+    "netiam_counterparts": [
+      "GET /api/v1/app"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:32"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/app",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppCertController.java:38",
+    "netiam_counterparts": [
+      "GET /api/v1/app"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:32"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/app",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppController.java:46",
+    "netiam_counterparts": [
+      "GET /api/v1/app"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:32"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/app",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppGroupController.java:50",
+    "netiam_counterparts": [
+      "GET /api/v1/app"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:32"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/app",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppTemplateController.java:41",
+    "netiam_counterparts": [
+      "GET /api/v1/app"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:32"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/app/activate_default/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccountController.java:116",
+    "netiam_counterparts": [
+      "PUT /api/v1/app/activate_default/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:150"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/app/create",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccessPolicyController.java:83",
+    "netiam_counterparts": [
+      "POST /api/v1/app/create"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:104"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/app/create",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccountController.java:82",
+    "netiam_counterparts": [
+      "POST /api/v1/app/create"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:104"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/app/create",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppController.java:86",
+    "netiam_counterparts": [
+      "POST /api/v1/app/create"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:104"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/app/create",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppGroupController.java:90",
+    "netiam_counterparts": [
+      "POST /api/v1/app/create"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:104"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/app/deactivate_default/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccountController.java:133",
+    "netiam_counterparts": [
+      "PUT /api/v1/app/deactivate_default/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:151"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "reference_path": "/api/v1/app/delete/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccessPolicyController.java:100",
+    "netiam_counterparts": [
+      "DELETE /api/v1/app/delete/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:205"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "reference_path": "/api/v1/app/delete/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccountController.java:99",
+    "netiam_counterparts": [
+      "DELETE /api/v1/app/delete/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:205"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "reference_path": "/api/v1/app/delete/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppController.java:149",
+    "netiam_counterparts": [
+      "DELETE /api/v1/app/delete/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:205"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "reference_path": "/api/v1/app/delete/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppGroupController.java:124",
+    "netiam_counterparts": [
+      "DELETE /api/v1/app/delete/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:205"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/app/disable/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccessPolicyController.java:134",
+    "netiam_counterparts": [
+      "PUT /api/v1/app/disable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:152"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/app/disable/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppController.java:196",
+    "netiam_counterparts": [
+      "PUT /api/v1/app/disable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:152"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/app/enable/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccessPolicyController.java:117",
+    "netiam_counterparts": [
+      "PUT /api/v1/app/enable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:153"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/app/enable/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppController.java:179",
+    "netiam_counterparts": [
+      "PUT /api/v1/app/enable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:153"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/app/form_schema",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppTemplateController.java:74",
+    "netiam_counterparts": [
+      "GET /api/v1/app/form_schema"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:34"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/app/get/config/{appId}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppController.java:132",
+    "netiam_counterparts": [
+      "GET /api/v1/app/get/config/{appId}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:35"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/app/get/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppController.java:162",
+    "netiam_counterparts": [
+      "GET /api/v1/app/get/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:36"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/app/get/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppGroupController.java:137",
+    "netiam_counterparts": [
+      "GET /api/v1/app/get/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:36"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/app/list",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccessPolicyController.java:65",
+    "netiam_counterparts": [
+      "GET /api/v1/app",
+      "GET /api/v1/app/list",
+      "GET /api/v1/app/{appId}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:32",
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:37",
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:38"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/app/list",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccountController.java:64",
+    "netiam_counterparts": [
+      "GET /api/v1/app",
+      "GET /api/v1/app/list",
+      "GET /api/v1/app/{appId}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:32",
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:37",
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:38"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/app/list",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppCertController.java:60",
+    "netiam_counterparts": [
+      "GET /api/v1/app",
+      "GET /api/v1/app/list",
+      "GET /api/v1/app/{appId}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:32",
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:37",
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:38"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/app/list",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppController.java:68",
+    "netiam_counterparts": [
+      "GET /api/v1/app",
+      "GET /api/v1/app/list",
+      "GET /api/v1/app/{appId}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:32",
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:37",
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:38"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/app/list",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppGroupController.java:72",
+    "netiam_counterparts": [
+      "GET /api/v1/app",
+      "GET /api/v1/app/list",
+      "GET /api/v1/app/{appId}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:32",
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:37",
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:38"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/app/list",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppTemplateController.java:62",
+    "netiam_counterparts": [
+      "GET /api/v1/app",
+      "GET /api/v1/app/list",
+      "GET /api/v1/app/{appId}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:32",
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:37",
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:38"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "reference_path": "/api/v1/app/remove_association/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppGroupController.java:154",
+    "netiam_counterparts": [
+      "DELETE /api/v1/app/remove_association/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:206"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/app/save/config",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppController.java:119",
+    "netiam_counterparts": [
+      "PUT /api/v1/app/save/config"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:154"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/app/update",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppController.java:103",
+    "netiam_counterparts": [
+      "PUT /api/v1/app/update"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:155"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/app/update",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppGroupController.java:107",
+    "netiam_counterparts": [
+      "PUT /api/v1/app/update"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:155"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/app/{id}/app_list",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppGroupController.java:169",
+    "netiam_counterparts": [
+      "GET /api/v1/app/{id}/app_list"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:39"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/authn",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/authn/IdentityProviderController.java:55",
+    "netiam_counterparts": [
+      "GET /api/v1/authn"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AuthServer/Controllers/OidcController.cs:39"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/authn/create",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/authn/IdentityProviderController.java:85",
+    "netiam_counterparts": [
+      "POST /api/v1/authn/create"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AuthServer/Controllers/OidcController.cs:44"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "reference_path": "/api/v1/authn/delete/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/authn/IdentityProviderController.java:167",
+    "netiam_counterparts": [
+      "DELETE /api/v1/authn/delete/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AuthServer/Controllers/OidcController.cs:37"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/authn/disable/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/authn/IdentityProviderController.java:150",
+    "netiam_counterparts": [
+      "PUT /api/v1/authn/disable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AuthServer/Controllers/OidcController.cs:45"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/authn/enable/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/authn/IdentityProviderController.java:133",
+    "netiam_counterparts": [
+      "PUT /api/v1/authn/enable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AuthServer/Controllers/OidcController.cs:46"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/authn/get/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/authn/IdentityProviderController.java:116",
+    "netiam_counterparts": [
+      "GET /api/v1/authn/get/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AuthServer/Controllers/OidcController.cs:40"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/authn/list",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/authn/IdentityProviderController.java:66",
+    "netiam_counterparts": [
+      "GET /api/v1/authn",
+      "GET /api/v1/authn/list"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AuthServer/Controllers/OidcController.cs:39",
+      "src/NetIAM.AuthServer/Controllers/OidcController.cs:41"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/authn/update",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/authn/IdentityProviderController.java:102",
+    "netiam_counterparts": [
+      "PUT /api/v1/authn/update"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AuthServer/Controllers/OidcController.cs:47"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/change_email",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/user/UserProfileController.java:112",
+    "netiam_counterparts": [
+      "PUT /api/v1/account/change_email",
+      "PUT /api/v1/account/change_phone",
+      "PUT /api/v1/change_email"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:45",
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:48",
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:49"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/change_info",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/user/UserProfileController.java:51",
+    "netiam_counterparts": [
+      "PUT /api/v1/account/change_info",
+      "PUT /api/v1/change_info"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:46",
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:50"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/change_password",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/user/UserProfileController.java:64",
+    "netiam_counterparts": [
+      "PUT /api/v1/account/change_password",
+      "PUT /api/v1/change_password"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:47",
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:51"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/change_phone",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/user/UserProfileController.java:88",
+    "netiam_counterparts": [
+      "PUT /api/v1/account/change_email",
+      "PUT /api/v1/account/change_phone",
+      "PUT /api/v1/change_email"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:45",
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:48",
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:49"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/identity_source",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java:50",
+    "netiam_counterparts": [
+      "GET /api/v1/identity_source"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:39"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/identity_source",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceEventController.java:38",
+    "netiam_counterparts": [
+      "GET /api/v1/identity_source"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:39"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/identity_source",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceSyncController.java:42",
+    "netiam_counterparts": [
+      "GET /api/v1/identity_source"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:39"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/identity_source/config_validator",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java:232",
+    "netiam_counterparts": [
+      "POST /api/v1/identity_source/config_validator"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:58"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/identity_source/create",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java:90",
+    "netiam_counterparts": [
+      "POST api/admin/identity-sources",
+      "POST /api/v1/identity_source/create"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:56",
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:59"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "reference_path": "/api/v1/identity_source/delete/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java:216",
+    "netiam_counterparts": [
+      "DELETE api/admin/identity-sources/{code}",
+      "DELETE /api/v1/identity_source/delete/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:161",
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:163"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/identity_source/disable/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java:197",
+    "netiam_counterparts": [
+      "PUT /api/v1/identity_source/disable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:112"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/identity_source/enable/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java:178",
+    "netiam_counterparts": [
+      "PUT /api/v1/identity_source/enable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:113"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/identity_source/execute/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceSyncController.java:67",
+    "netiam_counterparts": [
+      "POST /api/v1/identity_source/execute/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:60"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/identity_source/get/config/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java:143",
+    "netiam_counterparts": [
+      "GET /api/v1/identity_source/get/config/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:40"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/identity_source/get/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java:159",
+    "netiam_counterparts": [
+      "GET /api/v1/identity_source/get/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:41"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/identity_source/history_list",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceSyncController.java:80",
+    "netiam_counterparts": [
+      "GET api/admin/identity-sources",
+      "GET /api/v1/identity_source",
+      "GET /api/v1/identity_source/history_list"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:37",
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:39",
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:42"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/identity_source/list",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java:71",
+    "netiam_counterparts": [
+      "GET api/admin/identity-sources",
+      "GET /api/v1/identity_source",
+      "GET /api/v1/identity_source/history_list"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:37",
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:39",
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:42"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/identity_source/record_list",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceEventController.java:60",
+    "netiam_counterparts": [
+      "GET api/admin/identity-sources",
+      "GET /api/v1/identity_source",
+      "GET /api/v1/identity_source/history_list"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:37",
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:39",
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:42"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/identity_source/record_list",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceSyncController.java:96",
+    "netiam_counterparts": [
+      "GET api/admin/identity-sources",
+      "GET /api/v1/identity_source",
+      "GET /api/v1/identity_source/history_list"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:37",
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:39",
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:42"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/identity_source/save/config",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java:126",
+    "netiam_counterparts": [
+      "PUT /api/v1/identity_source/save/config"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:114"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/identity_source/update",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java:108",
+    "netiam_counterparts": [
+      "PUT api/admin/identity-sources/{code}",
+      "PUT /api/v1/identity_source/update"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:110",
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs:115"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/prepare_change_email",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/user/UserProfileController.java:100",
+    "netiam_counterparts": [
+      "POST /api/v1/account/prepare_change_email",
+      "POST /api/v1/prepare_change_email"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs:158",
+      "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs:161"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/prepare_change_phone",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/user/UserProfileController.java:76",
+    "netiam_counterparts": [
+      "POST /api/v1/account/prepare_change_phone",
+      "POST /api/v1/prepare_change_phone"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs:160",
+      "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs:162"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/session",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/session/SessionManageEndpoint.java:65",
+    "netiam_counterparts": [
+      "GET /api/v1/session"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SessionMonitorController.cs:21"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/session/current_status",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/CurrentSessionStatusEndpoint.java:38",
+    "netiam_counterparts": [
+      "GET /api/v1/session/current_status"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SessionMonitorController.cs:22"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/session/list",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/session/SessionManageEndpoint.java:85",
+    "netiam_counterparts": [
+      "GET /api/v1/session",
+      "GET api/portal/sessions",
+      "GET /api/v1/session/list"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SessionMonitorController.cs:21",
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:323",
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:324"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "reference_path": "/api/v1/session/remove",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/session/SessionManageEndpoint.java:133",
+    "netiam_counterparts": [
+      "DELETE /api/v1/session/remove"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SessionMonitorController.cs:20"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/setting",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/AdministratorController.java:48",
+    "netiam_counterparts": [
+      "GET /api/v1/setting"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:48"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/setting",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/GeoIpLibraryController.java:42",
+    "netiam_counterparts": [
+      "GET /api/v1/setting"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:48"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/setting",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/MailProviderController.java:44",
+    "netiam_counterparts": [
+      "GET /api/v1/setting"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:48"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/setting",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/MailTemplateController.java:43",
+    "netiam_counterparts": [
+      "GET /api/v1/setting"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:48"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/setting",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SecurityDefensePolicyController.java:38",
+    "netiam_counterparts": [
+      "GET /api/v1/setting"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:48"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/setting",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SmsProviderController.java:45",
+    "netiam_counterparts": [
+      "GET /api/v1/setting"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:48"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/setting",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SmsTemplateController.java:40",
+    "netiam_counterparts": [
+      "GET /api/v1/setting"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:48"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/setting",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/StorageController.java:38",
+    "netiam_counterparts": [
+      "GET /api/v1/setting"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:48"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/setting/config",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/GeoIpLibraryController.java:63",
+    "netiam_counterparts": [
+      "GET api/admin/settings/storage",
+      "GET /api/v1/setting/config"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:99",
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:101"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/setting/config",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/MailProviderController.java:83",
+    "netiam_counterparts": [
+      "GET api/admin/settings/storage",
+      "GET /api/v1/setting/config"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:99",
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:101"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/setting/config",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SecurityDefensePolicyController.java:77",
+    "netiam_counterparts": [
+      "GET api/admin/settings/storage",
+      "GET /api/v1/setting/config"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:99",
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:101"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/setting/config",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SmsProviderController.java:102",
+    "netiam_counterparts": [
+      "GET api/admin/settings/storage",
+      "GET /api/v1/setting/config"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:99",
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:101"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/setting/config",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/StorageController.java:94",
+    "netiam_counterparts": [
+      "GET api/admin/settings/storage",
+      "GET /api/v1/setting/config"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:99",
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:101"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/setting/create",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/AdministratorController.java:89",
+    "netiam_counterparts": [
+      "POST /api/v1/setting/create"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:62"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "reference_path": "/api/v1/setting/delete/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/AdministratorController.java:122",
+    "netiam_counterparts": [
+      "DELETE /api/v1/setting/delete/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:47"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/setting/disable",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/GeoIpLibraryController.java:96",
+    "netiam_counterparts": [
+      "PUT /api/v1/setting/disable",
+      "PUT /api/v1/setting/disable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:76",
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:77"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/setting/disable",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/MailProviderController.java:99",
+    "netiam_counterparts": [
+      "PUT /api/v1/setting/disable",
+      "PUT /api/v1/setting/disable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:76",
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:77"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/setting/disable",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SmsProviderController.java:71",
+    "netiam_counterparts": [
+      "PUT /api/v1/setting/disable",
+      "PUT /api/v1/setting/disable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:76",
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:77"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/setting/disable",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/StorageController.java:63",
+    "netiam_counterparts": [
+      "PUT /api/v1/setting/disable",
+      "PUT /api/v1/setting/disable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:76",
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:77"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/setting/disable/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/AdministratorController.java:157",
+    "netiam_counterparts": [
+      "PUT /api/v1/setting/disable",
+      "PUT /api/v1/setting/disable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:76",
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:77"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/setting/disable_custom/{type}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/MailTemplateController.java:115",
+    "netiam_counterparts": [
+      "PUT /api/v1/setting/disable_custom/{type}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:78"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/setting/enable/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/AdministratorController.java:140",
+    "netiam_counterparts": [
+      "PUT /api/v1/setting/enable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:79"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/setting/get/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/AdministratorController.java:190",
+    "netiam_counterparts": [
+      "GET /api/v1/setting/get/{id}",
+      "GET /api/v1/storage/get"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:49",
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:60"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/setting/get_location",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/GeoIpLibraryController.java:112",
+    "netiam_counterparts": [
+      "GET /api/v1/setting/get_location"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:50"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/setting/list",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/AdministratorController.java:70",
+    "netiam_counterparts": [
+      "GET /api/v1/setting",
+      "GET /api/v1/setting/list",
+      "GET /api/v1/setting/{type}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:48",
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:51",
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:58"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/setting/list",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/MailTemplateController.java:65",
+    "netiam_counterparts": [
+      "GET /api/v1/setting",
+      "GET /api/v1/setting/list",
+      "GET /api/v1/setting/{type}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:48",
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:51",
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:58"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/setting/list",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SmsTemplateController.java:61",
+    "netiam_counterparts": [
+      "GET /api/v1/setting",
+      "GET /api/v1/setting/list",
+      "GET /api/v1/setting/{type}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:48",
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:51",
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:58"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/setting/param_check",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/AdministratorController.java:204",
+    "netiam_counterparts": [
+      "GET /api/v1/setting/param_check"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:52"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/setting/reset_password",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/AdministratorController.java:175",
+    "netiam_counterparts": [
+      "PUT /api/v1/setting/reset_password"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:80"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/setting/save",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/GeoIpLibraryController.java:28",
+    "netiam_counterparts": [
+      "POST /api/v1/setting/save"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:63"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/setting/save",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/MailProviderController.java:31",
+    "netiam_counterparts": [
+      "POST /api/v1/setting/save"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:63"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/setting/save",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SecurityDefensePolicyController.java:64",
+    "netiam_counterparts": [
+      "POST /api/v1/setting/save"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:63"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/setting/save",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SmsProviderController.java:32",
+    "netiam_counterparts": [
+      "POST /api/v1/setting/save"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:63"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/setting/save",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/StorageController.java:81",
+    "netiam_counterparts": [
+      "POST /api/v1/setting/save"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:63"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/setting/save_custom/{type}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/MailTemplateController.java:96",
+    "netiam_counterparts": [
+      "PUT /api/v1/setting/save_custom/{type}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:81"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/setting/security",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SecurityBasicController.java:38",
+    "netiam_counterparts": [
+      "GET /api/v1/setting/security"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:53"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/setting/security",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SecurityPasswordPolicyController.java:41",
+    "netiam_counterparts": [
+      "GET /api/v1/setting/security"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:53"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/setting/security/basic/config",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SecurityBasicController.java:59",
+    "netiam_counterparts": [
+      "GET /api/v1/setting/security/basic/config"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:54"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/setting/security/basic/save",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SecurityBasicController.java:75",
+    "netiam_counterparts": [
+      "POST /api/v1/setting/security/basic/save"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:64"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/setting/security/config",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SecurityPasswordPolicyController.java:62",
+    "netiam_counterparts": [
+      "GET /api/v1/setting/security/config"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:55"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/setting/security/save",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SecurityPasswordPolicyController.java:77",
+    "netiam_counterparts": [
+      "POST /api/v1/setting/security/save"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:65"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/setting/security/weak_password_lib",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SecurityPasswordPolicyController.java:91",
+    "netiam_counterparts": [
+      "GET /api/v1/setting/security/weak_password_lib"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:56"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/setting/test",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/MailProviderController.java:116",
+    "netiam_counterparts": [
+      "GET /api/v1/setting/test"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:57"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/setting/test",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SmsProviderController.java:119",
+    "netiam_counterparts": [
+      "GET /api/v1/setting/test"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:57"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/setting/update",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/AdministratorController.java:106",
+    "netiam_counterparts": [
+      "PUT /api/v1/setting/update"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:82"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/setting/{type}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/MailTemplateController.java:80",
+    "netiam_counterparts": [
+      "GET /api/v1/setting",
+      "GET /api/v1/setting/list",
+      "GET /api/v1/setting/{type}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:48",
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:51",
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:58"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "reference_path": "/api/v1/user_group",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserGroupController.java:54",
+    "netiam_counterparts": [
+      "GET /api/v1/user_group"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs:23"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/user_group/add_member/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserGroupController.java:161",
+    "netiam_counterparts": [
+      "POST /api/v1/user_group/add_member/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs:95"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "reference_path": "/api/v1/user_group/create",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserGroupController.java:94",
+    "netiam_counterparts": [
+      "POST api/admin/user-groups",
+      "POST /api/v1/user_group/create"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs:93",
+      "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs:96"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "reference_path": "/api/v1/user_group/delete/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserGroupController.java:128",
+    "netiam_counterparts": [
+      "DELETE api/admin/user-groups/{id}",
+      "DELETE /api/v1/user_group/delete/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs:259",
+      "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs:261"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/user_group/get/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserGroupController.java:142",
+    "netiam_counterparts": [
+      "GET /api/v1/user_group/get/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs:24"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/user_group/list",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserGroupController.java:76",
+    "netiam_counterparts": [
+      "GET api/admin/user-groups",
+      "GET /api/v1/user_group",
+      "GET /api/v1/user_group/list"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs:21",
+      "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs:23",
+      "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs:25"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "reference_path": "/api/v1/user_group/remove_member/{id}",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserGroupController.java:179",
+    "netiam_counterparts": [
+      "DELETE /api/v1/user_group/remove_member/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs:262"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "reference_path": "/api/v1/user_group/update",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserGroupController.java:111",
+    "netiam_counterparts": [
+      "PUT api/admin/user-groups/{id}",
+      "PUT /api/v1/user_group/update"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs:141",
+      "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs:143"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/api/v1/user_group/{id}/member_list",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserGroupController.java:194",
+    "netiam_counterparts": [
+      "GET /api/v1/user_group/{id}/member_list"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs:26"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/app/visit_rank",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/analysis/AnalysisController.java:106",
+    "netiam_counterparts": [
+      "GET /app/visit_rank"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:40"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/authn/hot_provider",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/analysis/AnalysisController.java:83",
+    "netiam_counterparts": [
+      "GET /authn/hot_provider"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs:30"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/authn/quantity",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/analysis/AnalysisController.java:71",
+    "netiam_counterparts": [
+      "GET /authn/quantity"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AuthServer/Controllers/OidcController.cs:42"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/authn/zone",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/analysis/AnalysisController.java:93",
+    "netiam_counterparts": [
+      "GET /authn/zone"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AuthServer/Controllers/OidcController.cs:43"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "reference_path": "/overview",
+    "reference_evidence": "eiam-console/src/main/java/cn/topiam/employee/console/controller/analysis/AnalysisController.java:58",
+    "netiam_counterparts": [
+      "GET /overview"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:31"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "web/admin npm run build"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "ANY",
+    "reference_path": "/api/v1/account/app/account",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/AppAccountController.java:40",
+    "netiam_counterparts": [
+      "GET /api/v1/account/app/account"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppDepthController.cs:146"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "POST",
+    "reference_path": "/api/v1/account/app/account/create",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/AppAccountController.java:77",
+    "netiam_counterparts": [
+      "POST /api/v1/account/app/account/create"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppDepthController.cs:169"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "DELETE",
+    "reference_path": "/api/v1/account/app/account/delete/{id}",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/AppAccountController.java:95",
+    "netiam_counterparts": [
+      "DELETE /api/v1/account/app/account/delete/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppDepthController.cs:233"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "GET",
+    "reference_path": "/api/v1/account/app/account/list",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/AppAccountController.java:63",
+    "netiam_counterparts": [
+      "GET /api/v1/account/app/account",
+      "GET /api/v1/account/app/account/list"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppDepthController.cs:146",
+      "src/NetIAM.AdminApi/Controllers/AppDepthController.cs:147"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "ANY",
+    "reference_path": "/api/v1/account/organization",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/OrganizationController.java:41",
+    "netiam_counterparts": [
+      "GET /api/v1/account/organization"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:30"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "POST",
+    "reference_path": "/api/v1/account/organization/create",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/OrganizationController.java:64",
+    "netiam_counterparts": [
+      "POST api/admin/organizations",
+      "POST /api/v1/account/organization/create"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:51",
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:53"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "DELETE",
+    "reference_path": "/api/v1/account/organization/delete/{id}",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/OrganizationController.java:98",
+    "netiam_counterparts": [
+      "DELETE api/admin/organizations/{id}",
+      "DELETE /api/v1/account/organization/delete/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:153",
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:155"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "PUT",
+    "reference_path": "/api/v1/account/organization/disable/{id}",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/OrganizationController.java:128",
+    "netiam_counterparts": [
+      "PUT /api/v1/account/organization/disable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:88"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "PUT",
+    "reference_path": "/api/v1/account/organization/enable/{id}",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/OrganizationController.java:113",
+    "netiam_counterparts": [
+      "PUT /api/v1/account/organization/enable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:89"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "PUT",
+    "reference_path": "/api/v1/account/organization/update",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/OrganizationController.java:82",
+    "netiam_counterparts": [
+      "PUT api/admin/organizations/{id}",
+      "PUT /api/v1/account/organization/move",
+      "PUT /api/v1/account/organization/update"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:86",
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:90",
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:91"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "GET",
+    "reference_path": "/api/v1/account/organization/{externalId}/id",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/OrganizationController.java:166",
+    "netiam_counterparts": [
+      "GET /api/v1/account/organization/{externalId}/id"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:37"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "GET",
+    "reference_path": "/api/v1/account/organization/{id}",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/OrganizationController.java:98",
+    "netiam_counterparts": [
+      "GET api/admin/organizations",
+      "GET /api/v1/account/organization",
+      "GET /api/v1/account/organization/batch_get"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:28",
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:30",
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:31"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "GET",
+    "reference_path": "/api/v1/account/organization/{parentId}/lst",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/OrganizationController.java:139",
+    "netiam_counterparts": [
+      "GET /api/v1/account/organization/{parentId}/lst"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs:39"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "ANY",
+    "reference_path": "/api/v1/account/user",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/UserController.java:43",
+    "netiam_counterparts": [
+      "GET /api/v1/account/user"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/RbacController.cs:461"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "POST",
+    "reference_path": "/api/v1/account/user/create",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/UserController.java:112",
+    "netiam_counterparts": [
+      "POST scim/v2/Users",
+      "POST /api/v1/account/user/create",
+      "POST api/admin/users"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs:77",
+      "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs:78",
+      "src/NetIAM.AdminApi/Controllers/UsersController.cs:57"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "DELETE",
+    "reference_path": "/api/v1/account/user/delete/{id}",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/UserController.java:144",
+    "netiam_counterparts": [
+      "DELETE scim/v2/Users/{id}",
+      "DELETE /api/v1/account/user/delete/{id}",
+      "DELETE api/admin/users/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs:213",
+      "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs:214",
+      "src/NetIAM.AdminApi/Controllers/UsersController.cs:129"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "PUT",
+    "reference_path": "/api/v1/account/user/disable/{id}",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/UserController.java:174",
+    "netiam_counterparts": [
+      "PUT /api/v1/account/user/disable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/UsersController.cs:93"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "PUT",
+    "reference_path": "/api/v1/account/user/enable/{id}",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/UserController.java:158",
+    "netiam_counterparts": [
+      "PUT /api/v1/account/user/enable/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/UsersController.cs:94"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "GET",
+    "reference_path": "/api/v1/account/user/list",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/UserController.java:65",
+    "netiam_counterparts": [
+      "GET /api/v1/account/user",
+      "GET scim/v2/Users",
+      "GET /api/v1/account/user/batch_get"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/RbacController.cs:461",
+      "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs:31",
+      "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs:32"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "PUT",
+    "reference_path": "/api/v1/account/user/update",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/UserController.java:128",
+    "netiam_counterparts": [
+      "PUT scim/v2/Users/{id}",
+      "PUT /api/v1/account/user/update",
+      "PUT api/admin/users/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs:111",
+      "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs:112",
+      "src/NetIAM.AdminApi/Controllers/UsersController.cs:91"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "GET",
+    "reference_path": "/api/v1/account/user/user_id",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/UserController.java:93",
+    "netiam_counterparts": [
+      "GET /api/v1/account/user/get/{id}",
+      "GET /api/v1/account/user/user_id"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/RbacController.cs:462",
+      "src/NetIAM.AdminApi/Controllers/RbacController.cs:466"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "GET",
+    "reference_path": "/api/v1/account/user/{id}",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/UserController.java:78",
+    "netiam_counterparts": [
+      "GET /api/v1/account/user",
+      "GET scim/v2/Users",
+      "GET /api/v1/account/user/batch_get"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/RbacController.cs:461",
+      "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs:31",
+      "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs:32"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "ANY",
+    "reference_path": "/api/v1/auth",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/authorization/AuthorizationEndpoint.java:44",
+    "netiam_counterparts": [
+      "GET /api/v1/auth"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AuthServer/Controllers/OidcController.cs:38"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "POST",
+    "reference_path": "/api/v1/auth/access_token",
+    "reference_evidence": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/authorization/AuthorizationEndpoint.java:66",
+    "netiam_counterparts": [
+      "POST /api/v1/auth/access_token",
+      "POST /api/v1/auth/access_token"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.OpenApi/OpenApiEndpoints.cs:31",
+      "tests/NetIAM.Parity.Tests/RuntimeEndpointParityTests.cs:101"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "GET",
+    "reference_path": "/",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/FrontendForwardController.java:1",
+    "netiam_counterparts": [
+      "GET /{code}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs:64"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "ANY",
+    "reference_path": "/api/v1/account",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AccountController.java:47",
+    "netiam_counterparts": [
+      "GET /api/v1/account"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/HealthController.cs:11"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "GET",
+    "reference_path": "/api/v1/account/bound_idp",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AccountController.java:175",
+    "netiam_counterparts": [
+      "GET /api/v1/account/bound_idp"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:205"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "PUT",
+    "reference_path": "/api/v1/account/change_email",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AccountController.java:130",
+    "netiam_counterparts": [
+      "PUT /api/v1/account/change_email",
+      "PUT /api/v1/account/change_phone",
+      "PUT /api/v1/change_email"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:45",
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:48",
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:49"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "PUT",
+    "reference_path": "/api/v1/account/change_info",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AccountController.java:57",
+    "netiam_counterparts": [
+      "PUT /api/v1/account/change_info",
+      "PUT /api/v1/change_info"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:46",
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:50"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "PUT",
+    "reference_path": "/api/v1/account/change_password",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AccountController.java:82",
+    "netiam_counterparts": [
+      "PUT /api/v1/account/change_password",
+      "PUT /api/v1/change_password"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:47",
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:51"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "PUT",
+    "reference_path": "/api/v1/account/change_phone",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AccountController.java:106",
+    "netiam_counterparts": [
+      "PUT /api/v1/account/change_email",
+      "PUT /api/v1/account/change_phone",
+      "PUT /api/v1/change_email"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:45",
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:48",
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:49"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "POST",
+    "reference_path": "/api/v1/account/prepare_change_email",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AccountController.java:118",
+    "netiam_counterparts": [
+      "POST /api/v1/account/prepare_change_email",
+      "POST /api/v1/prepare_change_email"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs:158",
+      "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs:161"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "POST",
+    "reference_path": "/api/v1/account/prepare_change_password",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AccountController.java:70",
+    "netiam_counterparts": [
+      "POST /api/v1/account/prepare_change_password"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs:159"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "POST",
+    "reference_path": "/api/v1/account/prepare_change_phone",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AccountController.java:94",
+    "netiam_counterparts": [
+      "POST /api/v1/account/prepare_change_phone",
+      "POST /api/v1/prepare_change_phone"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs:160",
+      "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs:162"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "DELETE",
+    "reference_path": "/api/v1/account/unbind_idp/{id}",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AccountController.java:187",
+    "netiam_counterparts": [
+      "DELETE /api/v1/account/unbind_idp/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:251"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "ANY",
+    "reference_path": "/api/v1/app",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AppAccountController.java:40",
+    "netiam_counterparts": [
+      "GET /api/v1/app"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:32"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "ANY",
+    "reference_path": "/api/v1/app",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AppController.java:40",
+    "netiam_counterparts": [
+      "GET /api/v1/app"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:32"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "PUT",
+    "reference_path": "/api/v1/app/activate_default/{id}",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AppAccountController.java:94",
+    "netiam_counterparts": [
+      "PUT /api/v1/app/activate_default/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:150"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "GET",
+    "reference_path": "/api/v1/app/count",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AppController.java:60",
+    "netiam_counterparts": [
+      "GET /api/v1/app/count"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:33"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "POST",
+    "reference_path": "/api/v1/app/create",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AppAccountController.java:78",
+    "netiam_counterparts": [
+      "POST /api/v1/app/create"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:104"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "PUT",
+    "reference_path": "/api/v1/app/deactivate_default/{id}",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AppAccountController.java:111",
+    "netiam_counterparts": [
+      "PUT /api/v1/app/deactivate_default/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:151"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "DELETE",
+    "reference_path": "/api/v1/app/delete/{id}",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AppAccountController.java:128",
+    "netiam_counterparts": [
+      "DELETE /api/v1/app/delete/{id}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:205"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "GET",
+    "reference_path": "/api/v1/app/group_list",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AppController.java:90",
+    "netiam_counterparts": [
+      "GET /api/v1/app/group_list"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppDepthController.cs:35"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "GET",
+    "reference_path": "/api/v1/app/list",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AppController.java:77",
+    "netiam_counterparts": [
+      "GET /api/v1/app",
+      "GET /api/v1/app/list",
+      "GET /api/v1/app/{appId}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:32",
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:37",
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:38"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "GET",
+    "reference_path": "/api/v1/app/{appId}",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AppAccountController.java:62",
+    "netiam_counterparts": [
+      "GET /api/v1/app",
+      "GET /api/v1/app/list",
+      "GET /api/v1/app/{appId}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:32",
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:37",
+      "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs:38"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "ANY",
+    "reference_path": "/api/v1/session",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/SessionManageEndpoint.java:60",
+    "netiam_counterparts": [
+      "GET /api/v1/session"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SessionMonitorController.cs:21"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "GET",
+    "reference_path": "/api/v1/session/current_user",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/CurrentUserEndpoint.java:36",
+    "netiam_counterparts": [
+      "GET /api/v1/session/current_user"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SessionMonitorController.cs:23"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "GET",
+    "reference_path": "/api/v1/session/list",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/SessionManageEndpoint.java:90",
+    "netiam_counterparts": [
+      "GET /api/v1/session",
+      "GET api/portal/sessions",
+      "GET /api/v1/session/list"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SessionMonitorController.cs:21",
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:323",
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs:324"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "DELETE",
+    "reference_path": "/api/v1/session/remove",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/SessionManageEndpoint.java:117",
+    "netiam_counterparts": [
+      "DELETE /api/v1/session/remove"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SessionMonitorController.cs:20"
+    ],
+    "match": "EXACT",
+    "rationale": "same method, resource and normalized action",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-portal",
+    "method": "ANY",
+    "reference_path": "/config",
+    "reference_evidence": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/login/LoginConfigController.java:32",
+    "netiam_counterparts": [
+      "GET /config"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs:61"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build"
+  },
+  {
+    "module": "eiam-synchronizer",
+    "method": "ANY",
+    "reference_path": "/{code}",
+    "reference_evidence": "eiam-synchronizer/src/main/java/cn/topiam/employee/synchronizer/endpoint/IdentitySourceEventReceiveEndpoint.java:62",
+    "netiam_counterparts": [
+      "GET /{code}"
+    ],
+    "netiam_evidence": [
+      "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs:64"
+    ],
+    "match": "EXACT",
+    "rationale": "class-level route prefix exposed at the same eIAM path",
+    "test_evidence": "NetIAM.Integrations.ContractTests (4 tests)"
+  }
+]

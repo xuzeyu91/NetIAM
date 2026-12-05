@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using NetIAM.Connectors;
 using NetIAM.Integrations.Abstractions;
 using NetIAM.Integrations.Providers;
 using NetIAM.Integrations.Services;
@@ -9,14 +10,17 @@ public static class IntegrationServiceCollectionExtensions
 {
     public static IServiceCollection AddNetIamIntegrations(this IServiceCollection services)
     {
-        services.AddMemoryCache();
+        // The provider implementations and their HTTP governance live in the reusable
+        // NetIAM.Connectors package; this layer only adapts them to the platform contracts.
+        services.AddNetIamConnectors();
 
-        services.AddHttpClient<DingTalkAuthProviderHandler>(ConfigureProviderHttpClient);
-        services.AddHttpClient<FeishuAuthProviderHandler>(ConfigureProviderHttpClient);
-        services.AddHttpClient<WeComAuthProviderHandler>(ConfigureProviderHttpClient);
-        services.AddHttpClient<DingTalkDirectorySyncProvider>(ConfigureProviderHttpClient);
-        services.AddHttpClient<FeishuDirectorySyncProvider>(ConfigureProviderHttpClient);
-        services.AddHttpClient<WeComDirectorySyncProvider>(ConfigureProviderHttpClient);
+        services.AddScoped<DingTalkAuthProviderHandler>();
+        services.AddScoped<FeishuAuthProviderHandler>();
+        services.AddScoped<WeComAuthProviderHandler>();
+        services.AddScoped<DingTalkDirectorySyncProvider>();
+        services.AddScoped<FeishuDirectorySyncProvider>();
+        services.AddScoped<WeComDirectorySyncProvider>();
+
 
         services.AddScoped<IExternalAuthProviderHandler>(sp => sp.GetRequiredService<DingTalkAuthProviderHandler>());
         services.AddScoped<IExternalAuthProviderHandler>(sp => sp.GetRequiredService<FeishuAuthProviderHandler>());
@@ -29,11 +33,5 @@ public static class IntegrationServiceCollectionExtensions
         services.AddScoped<IDirectorySyncProviderFactory, DirectorySyncProviderFactory>();
 
         return services;
-    }
-
-    private static void ConfigureProviderHttpClient(IServiceProvider _, HttpClient httpClient)
-    {
-        httpClient.Timeout = TimeSpan.FromSeconds(30);
-        httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("NetIAM-Integrations/1.0");
     }
 }

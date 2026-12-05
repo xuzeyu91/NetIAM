@@ -1,5 +1,7 @@
 ﻿using System.Text.Json;
 using Microsoft.Extensions.Caching.Memory;
+using NetIAM.Connectors.Providers;
+using NetIAM.Connectors.Services;
 using NetIAM.Domain.Entities;
 using NetIAM.Domain.Enums;
 using NetIAM.Integrations.Providers;
@@ -20,7 +22,8 @@ public sealed class ProviderSandboxContractTests
 
         var rootDeptId = Environment.GetEnvironmentVariable("NETIAM_DINGTALK_ROOT_DEPT_ID") ?? "1";
 
-        var provider = new DingTalkDirectorySyncProvider(new HttpClient());
+        var provider = new DingTalkDirectorySyncProvider(
+            new DirectorySyncConnectorFactory([new DingTalkDirectorySyncConnector(new HttpClient())]));
         var source = CreateSource(
             "contract-dingtalk",
             IdentitySourceProviderType.DingTalk,
@@ -51,7 +54,8 @@ public sealed class ProviderSandboxContractTests
             return;
         }
 
-        var provider = new FeishuDirectorySyncProvider(new HttpClient());
+        var provider = new FeishuDirectorySyncProvider(
+            new DirectorySyncConnectorFactory([new FeishuDirectorySyncConnector(new HttpClient())]));
         var source = CreateSource(
             "contract-feishu",
             IdentitySourceProviderType.Feishu,
@@ -81,7 +85,8 @@ public sealed class ProviderSandboxContractTests
             return;
         }
 
-        var provider = new WeComDirectorySyncProvider(new HttpClient());
+        var provider = new WeComDirectorySyncProvider(
+            new DirectorySyncConnectorFactory([new WeComDirectorySyncConnector(new HttpClient())]));
         var source = CreateSource(
             "contract-wecom",
             IdentitySourceProviderType.WeCom,
@@ -115,7 +120,8 @@ public sealed class ProviderSandboxContractTests
         }
 
         using var memoryCache = new MemoryCache(new MemoryCacheOptions());
-        var provider = new WeComAuthProviderHandler(new HttpClient(), memoryCache);
+        var provider = new WeComAuthProviderHandler(
+            new ExternalAuthConnectorFactory([new WeComAuthConnector(new HttpClient(), memoryCache)]));
         var identityProvider = new IdentityProviderEntity
         {
             TenantId = "tenant-default",

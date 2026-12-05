@@ -1,16 +1,16 @@
 using System.Text.Json;
-using NetIAM.Domain.Entities;
+using NetIAM.Connectors.Configuration;
 
-namespace NetIAM.Integrations.Internal;
+namespace NetIAM.Connectors.Internal;
 
-internal static class ProviderConfigParser
+internal static class ConnectorConfig
 {
-    public static JsonElement ParseIdentityProviderConfig(IdentityProviderEntity provider)
+    public static JsonElement ParseIdentityProvider(IdentityProviderSettings provider)
     {
         return JsonDocument.Parse(provider.ConfigJson).RootElement.Clone();
     }
 
-    public static JsonElement ParseIdentitySourceConfig(IdentitySourceEntity identitySource)
+    public static JsonElement ParseIdentitySource(IdentitySourceSettings identitySource)
     {
         return JsonDocument.Parse(identitySource.BasicConfigJson).RootElement.Clone();
     }

@@ -1,0 +1,424 @@
+{
+  "eiam-application": {
+    "reference_endpoint_count": 0,
+    "endpoint_examples": "",
+    "semantic_keys": [],
+    "netiam_matching_endpoint_count": 0,
+    "counterpart": "NetIAM.AdminApi / NetIAM.AuthServer",
+    "artifacts": [
+      "src/NetIAM.AuthServer/Controllers/OidcController.cs",
+      "src/NetIAM.AuthServer/Controllers/AppSsoController.cs",
+      "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+      "src/NetIAM.Infrastructure/Services/AppSsoService.cs",
+      "tests/NetIAM.Platform.Tests/AppSsoAndSamlTests.cs"
+    ],
+    "artifacts_found": [
+      "src/NetIAM.AuthServer/Controllers/OidcController.cs",
+      "src/NetIAM.AuthServer/Controllers/AppSsoController.cs",
+      "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+      "src/NetIAM.Infrastructure/Services/AppSsoService.cs",
+      "tests/NetIAM.Platform.Tests/AppSsoAndSamlTests.cs"
+    ],
+    "artifacts_missing": [],
+    "test_evidence": "NetIAM.Platform.Tests (JWT/form-fill SSO)",
+    "status": "MAPPED"
+  },
+  "eiam-application-all": {
+    "artifact": "src/NetIAM.AuthServer/NetIAM.AuthServer.csproj",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-application-core": {
+    "artifact": "src/NetIAM.AdminApi/Controllers/AppsController.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-application-form": {
+    "artifact": "src/NetIAM.AuthServer/Controllers/AppSsoController.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-application-jwt": {
+    "artifact": "src/NetIAM.AuthServer/Controllers/AppSsoController.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-application-oidc": {
+    "artifact": "src/NetIAM.AuthServer/Controllers/OidcBootstrapController.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-audit": {
+    "reference_endpoint_count": 3,
+    "endpoint_examples": "`ANY /api/v1/audit`; `GET /api/v1/audit/list`; `GET /api/v1/audit/types/{user_type}`",
+    "semantic_keys": [
+      "audit"
+    ],
+    "netiam_matching_endpoint_count": 6,
+    "counterpart": "NetIAM.Infrastructure.Services.AuditService",
+    "artifacts": [
+      "src/NetIAM.Infrastructure/Services/CoreContracts.cs",
+      "src/NetIAM.Infrastructure/Services/NetIamDataSeeder.cs",
+      "src/NetIAM.AdminApi/Controllers/AuditController.cs",
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs"
+    ],
+    "artifacts_found": [
+      "src/NetIAM.Infrastructure/Services/CoreContracts.cs",
+      "src/NetIAM.Infrastructure/Services/NetIamDataSeeder.cs",
+      "src/NetIAM.AdminApi/Controllers/AuditController.cs",
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs"
+    ],
+    "artifacts_missing": [],
+    "test_evidence": "NetIAM.E2E.Tests (audit/session assertions)",
+    "status": "MAPPED"
+  },
+  "eiam-authentication": {
+    "reference_endpoint_count": 0,
+    "endpoint_examples": "",
+    "semantic_keys": [],
+    "netiam_matching_endpoint_count": 0,
+    "counterpart": "NetIAM.Connectors / NetIAM.PortalApi",
+    "artifacts": [
+      "src/NetIAM.Connectors/Abstractions/ConnectorContracts.cs",
+      "src/NetIAM.Connectors/Abstractions/AuthCodeContracts.cs",
+      "src/NetIAM.Connectors/Providers/OAuthAuthConnectors.cs",
+      "src/NetIAM.Connectors/Providers/AlipayAuthConnector.cs",
+      "src/NetIAM.Connectors/Providers/CodeAuthConnectors.cs",
+      "src/NetIAM.Connectors/Internal/ProviderHttpGovernance.cs",
+      "tests/NetIAM.Connectors.Tests/AdditionalAuthConnectorTests.cs"
+    ],
+    "artifacts_found": [
+      "src/NetIAM.Connectors/Abstractions/ConnectorContracts.cs",
+      "src/NetIAM.Connectors/Abstractions/AuthCodeContracts.cs",
+      "src/NetIAM.Connectors/Providers/OAuthAuthConnectors.cs",
+      "src/NetIAM.Connectors/Providers/AlipayAuthConnector.cs",
+      "src/NetIAM.Connectors/Providers/CodeAuthConnectors.cs",
+      "src/NetIAM.Connectors/Internal/ProviderHttpGovernance.cs",
+      "tests/NetIAM.Connectors.Tests/AdditionalAuthConnectorTests.cs"
+    ],
+    "artifacts_missing": [],
+    "test_evidence": "NetIAM.Connectors.Tests (27 provider tests)",
+    "status": "MAPPED"
+  },
+  "eiam-authentication-alipay": {
+    "artifact": "src/NetIAM.Connectors/Providers/AlipayAuthConnector.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-authentication-all": {
+    "artifact": "src/NetIAM.Connectors/NetIAM.Connectors.csproj",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-authentication-core": {
+    "artifact": "src/NetIAM.Connectors/Abstractions/ConnectorContracts.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-authentication-dingtalk": {
+    "artifact": "src/NetIAM.Connectors/Providers/DingTalkAuthConnector.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-authentication-feishu": {
+    "artifact": "src/NetIAM.Connectors/Providers/FeishuAuthConnector.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-authentication-gitee": {
+    "artifact": "src/NetIAM.Connectors/Providers/OAuthAuthConnectors.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-authentication-github": {
+    "artifact": "src/NetIAM.Connectors/Providers/OAuthAuthConnectors.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-authentication-mail": {
+    "artifact": "src/NetIAM.Connectors/Providers/CodeAuthConnectors.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-authentication-qq": {
+    "artifact": "src/NetIAM.Connectors/Providers/OAuthAuthConnectors.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-authentication-sms": {
+    "artifact": "src/NetIAM.Connectors/Providers/CodeAuthConnectors.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-authentication-wechat": {
+    "artifact": "src/NetIAM.Connectors/Providers/OAuthAuthConnectors.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-authentication-wechatwork": {
+    "artifact": "src/NetIAM.Connectors/Providers/WeComAuthConnector.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-common": {
+    "reference_endpoint_count": 3,
+    "endpoint_examples": "`ANY /api/v1/storage`; `GET /api/v1/storage/get`; `POST /api/v1/storage/upload`",
+    "semantic_keys": [
+      "settings"
+    ],
+    "netiam_matching_endpoint_count": 34,
+    "counterpart": "NetIAM.Domain / NetIAM.Infrastructure",
+    "artifacts": [
+      "src/NetIAM.Domain/Entities.cs",
+      "src/NetIAM.Domain/Contracts.cs",
+      "src/NetIAM.Domain/Enums.cs",
+      "src/NetIAM.Infrastructure/Persistence/NetIamDbContext.cs"
+    ],
+    "artifacts_found": [
+      "src/NetIAM.Domain/Entities.cs",
+      "src/NetIAM.Domain/Contracts.cs",
+      "src/NetIAM.Domain/Enums.cs",
+      "src/NetIAM.Infrastructure/Persistence/NetIamDbContext.cs"
+    ],
+    "artifacts_missing": [],
+    "test_evidence": "NetIAM.Connectors.Tests / NetIAM.Platform.Tests",
+    "status": "MAPPED"
+  },
+  "eiam-console": {
+    "reference_endpoint_count": 164,
+    "endpoint_examples": "`GET /`; `ANY /api/v1`; `ANY /api/v1/account/organization`",
+    "semantic_keys": [
+      "app",
+      "audit",
+      "auth",
+      "identity_source",
+      "organization",
+      "other",
+      "portal",
+      "provider",
+      "session",
+      "settings",
+      "user",
+      "user_group"
+    ],
+    "netiam_matching_endpoint_count": 244,
+    "counterpart": "web/admin",
+    "artifacts": [
+      "web/admin/src/App.tsx",
+      "web/admin/src/adminClient.ts"
+    ],
+    "artifacts_found": [
+      "web/admin/src/App.tsx",
+      "web/admin/src/adminClient.ts"
+    ],
+    "artifacts_missing": [],
+    "test_evidence": "web/admin npm run build",
+    "status": "MAPPED"
+  },
+  "eiam-core": {
+    "reference_endpoint_count": 0,
+    "endpoint_examples": "",
+    "semantic_keys": [],
+    "netiam_matching_endpoint_count": 0,
+    "counterpart": "NetIAM.Domain / NetIAM.Infrastructure",
+    "artifacts": [
+      "src/NetIAM.Infrastructure/Extensions/InfrastructureServiceCollectionExtensions.cs",
+      "src/NetIAM.Infrastructure/Services/NetIamDataSeeder.cs",
+      "src/NetIAM.Infrastructure/Authorization/RbacAuthorization.cs"
+    ],
+    "artifacts_found": [
+      "src/NetIAM.Infrastructure/Extensions/InfrastructureServiceCollectionExtensions.cs",
+      "src/NetIAM.Infrastructure/Services/NetIamDataSeeder.cs",
+      "src/NetIAM.Infrastructure/Authorization/RbacAuthorization.cs"
+    ],
+    "artifacts_missing": [],
+    "test_evidence": "NetIAM.Connectors.Tests / NetIAM.Platform.Tests",
+    "status": "MAPPED"
+  },
+  "eiam-identity-source": {
+    "reference_endpoint_count": 0,
+    "endpoint_examples": "",
+    "semantic_keys": [],
+    "netiam_matching_endpoint_count": 0,
+    "counterpart": "NetIAM.Connectors / NetIAM.Infrastructure",
+    "artifacts": [
+      "src/NetIAM.Connectors/Providers/DingTalkDirectorySyncConnector.cs",
+      "src/NetIAM.Connectors/Providers/FeishuDirectorySyncConnector.cs",
+      "src/NetIAM.Connectors/Providers/WeComDirectorySyncConnector.cs",
+      "src/NetIAM.Infrastructure/Services/DirectorySyncService.cs",
+      "src/NetIAM.SyncWorker/Worker.cs"
+    ],
+    "artifacts_found": [
+      "src/NetIAM.Connectors/Providers/DingTalkDirectorySyncConnector.cs",
+      "src/NetIAM.Connectors/Providers/FeishuDirectorySyncConnector.cs",
+      "src/NetIAM.Connectors/Providers/WeComDirectorySyncConnector.cs",
+      "src/NetIAM.Infrastructure/Services/DirectorySyncService.cs",
+      "src/NetIAM.SyncWorker/Worker.cs"
+    ],
+    "artifacts_missing": [],
+    "test_evidence": "NetIAM.Connectors.Tests (mock pull/webhook)",
+    "status": "MAPPED"
+  },
+  "eiam-identity-source-all": {
+    "artifact": "src/NetIAM.Integrations/NetIAM.Integrations.csproj",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-identity-source-core": {
+    "artifact": "src/NetIAM.Integrations/Abstractions/ProviderContracts.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-identity-source-dingtalk": {
+    "artifact": "src/NetIAM.Connectors/Providers/DingTalkDirectorySyncConnector.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-identity-source-feishu": {
+    "artifact": "src/NetIAM.Connectors/Providers/FeishuDirectorySyncConnector.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-openapi": {
+    "reference_endpoint_count": 24,
+    "endpoint_examples": "`ANY /api/v1/account/app/account`; `POST /api/v1/account/app/account/create`; `DELETE /api/v1/account/app/account/delete/{id}`",
+    "semantic_keys": [
+      "access_token",
+      "app_account",
+      "auth",
+      "organization",
+      "user"
+    ],
+    "netiam_matching_endpoint_count": 83,
+    "counterpart": "NetIAM.OpenApi",
+    "artifacts": [
+      "src/NetIAM.OpenApi/Program.cs",
+      "src/NetIAM.OpenApi/OpenApiTokenService.cs",
+      "src/NetIAM.OpenApi/OpenApiEndpoints.cs",
+      "tests/NetIAM.OpenApi.Tests/OpenApiTokenServiceTests.cs"
+    ],
+    "artifacts_found": [
+      "src/NetIAM.OpenApi/Program.cs",
+      "src/NetIAM.OpenApi/OpenApiTokenService.cs",
+      "src/NetIAM.OpenApi/OpenApiEndpoints.cs",
+      "tests/NetIAM.OpenApi.Tests/OpenApiTokenServiceTests.cs"
+    ],
+    "artifacts_missing": [],
+    "test_evidence": "NetIAM.OpenApi.Tests (10 tests)",
+    "status": "MAPPED"
+  },
+  "eiam-portal": {
+    "reference_endpoint_count": 26,
+    "endpoint_examples": "`GET /`; `ANY /api/v1/account`; `GET /api/v1/account/bound_idp`",
+    "semantic_keys": [
+      "app",
+      "app_group",
+      "other",
+      "portal",
+      "session",
+      "settings"
+    ],
+    "netiam_matching_endpoint_count": 131,
+    "counterpart": "NetIAM.PortalApi / web/portal",
+    "artifacts": [
+      "src/NetIAM.PortalApi/Controllers/PortalAuthController.cs",
+      "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs",
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+      "src/NetIAM.PortalApi/Services/PortalSignInService.cs",
+      "web/portal/src/App.tsx"
+    ],
+    "artifacts_found": [
+      "src/NetIAM.PortalApi/Controllers/PortalAuthController.cs",
+      "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs",
+      "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+      "src/NetIAM.PortalApi/Services/PortalSignInService.cs",
+      "web/portal/src/App.tsx"
+    ],
+    "artifacts_missing": [],
+    "test_evidence": "NetIAM.E2E.Tests / portal npm run build",
+    "status": "MAPPED"
+  },
+  "eiam-protocol": {
+    "reference_endpoint_count": 0,
+    "endpoint_examples": "",
+    "semantic_keys": [],
+    "netiam_matching_endpoint_count": 0,
+    "counterpart": "NetIAM.AuthServer / NetIAM.Infrastructure",
+    "artifacts": [
+      "src/NetIAM.AuthServer/Controllers/OidcController.cs",
+      "src/NetIAM.AuthServer/Controllers/SamlController.cs",
+      "src/NetIAM.Infrastructure/Services/SamlService.cs",
+      "src/NetIAM.Infrastructure/Services/SamlLogoutMessageBuilder.cs",
+      "src/NetIAM.Infrastructure/Services/AppSsoTokenHelper.cs",
+      "tests/NetIAM.Platform.Tests/AppSsoAndSamlTests.cs"
+    ],
+    "artifacts_found": [
+      "src/NetIAM.AuthServer/Controllers/OidcController.cs",
+      "src/NetIAM.AuthServer/Controllers/SamlController.cs",
+      "src/NetIAM.Infrastructure/Services/SamlService.cs",
+      "src/NetIAM.Infrastructure/Services/SamlLogoutMessageBuilder.cs",
+      "src/NetIAM.Infrastructure/Services/AppSsoTokenHelper.cs",
+      "tests/NetIAM.Platform.Tests/AppSsoAndSamlTests.cs"
+    ],
+    "artifacts_missing": [],
+    "test_evidence": "NetIAM.Platform.Tests (SAML signature, JWT, form-fill)",
+    "status": "MAPPED"
+  },
+  "eiam-protocol-all": {
+    "artifact": "src/NetIAM.AuthServer/NetIAM.AuthServer.csproj",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-protocol-core": {
+    "artifact": "src/NetIAM.Infrastructure/Extensions/OpenIddictRegistrationExtensions.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-protocol-form": {
+    "artifact": "src/NetIAM.Infrastructure/Services/AppSsoTokenHelper.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-protocol-jwt": {
+    "artifact": "src/NetIAM.Infrastructure/Services/AppSsoService.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-protocol-oidc": {
+    "artifact": "src/NetIAM.AuthServer/Controllers/OidcController.cs",
+    "exists": true,
+    "status": "MAPPED"
+  },
+  "eiam-synchronizer": {
+    "reference_endpoint_count": 1,
+    "endpoint_examples": "`ANY /{code}`",
+    "semantic_keys": [
+      "other"
+    ],
+    "netiam_matching_endpoint_count": 19,
+    "counterpart": "NetIAM.SyncWorker / NetIAM.AdminApi",
+    "artifacts": [
+      "src/NetIAM.SyncWorker/Worker.cs",
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+      "src/NetIAM.AdminApi/Controllers/SynchronizerController.cs",
+      "tests/NetIAM.Integrations.ContractTests/UnitTest1.cs"
+    ],
+    "artifacts_found": [
+      "src/NetIAM.SyncWorker/Worker.cs",
+      "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+      "src/NetIAM.AdminApi/Controllers/SynchronizerController.cs",
+      "tests/NetIAM.Integrations.ContractTests/UnitTest1.cs"
+    ],
+    "artifacts_missing": [],
+    "test_evidence": "NetIAM.Integrations.ContractTests (4 tests)",
+    "status": "MAPPED"
+  },
+  "_totals": {
+    "reference_endpoints": 221,
+    "netiam_endpoints": 309,
+    "exact_matches": 221,
+    "verified_equivalents": 0,
+    "unmatched_endpoints": 0,
+    "accounted_for": 221
+  }
+}

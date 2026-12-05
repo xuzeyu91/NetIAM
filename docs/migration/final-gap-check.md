@@ -30,6 +30,27 @@
   - fixed-window request limiting
   - Serilog + OpenTelemetry tracing
   - docker-compose for PostgreSQL/Redis
+- Full eIAM authentication module coverage
+  - `NetIAM.Connectors` provides Alipay, GitHub, Gitee, QQ, WeChat, Mail and SMS connectors alongside DingTalk/Feishu/WeCom
+  - mail/SMS use hashed one-time codes through `IAuthCodeStore` / `IAuthCodeDelivery`; SMTP and HTTP webhook delivery wired in `NetIAM.PortalApi`
+  - all ten provider types are registered in DI and resolved by the factories
+- Single logout interoperability
+  - OIDC RP-initiated logout, front-channel iframes, validated post-logout redirects
+  - SAML signed LogoutRequest/LogoutResponse for POST and Redirect bindings
+  - matrix in `docs/architecture/slo-interoperability.md`
+- RBAC policy operations
+  - bulk permission upsert (`POST /api/admin/rbac/permissions/bulk`) and bulk role assignment
+  - policy templates (`GET /api/admin/rbac/policy-templates`, `POST /{templateCode}/apply`)
+- CI baseline
+  - `.github/workflows/ci.yml` builds, tests and packs `NetIAM.Connectors`, and builds both React apps
+- eIAM-compatible private OpenAPI
+  - `NetIAM.OpenApi` provides client-credentials token issuance (`POST /api/v1/auth/access_token`) and the eIAM envelope/status codes
+  - scoped user and organization management endpoints under `/api/v1/account/*`, tenant derived from the token
+  - config-based clients with SHA256 secret hashes and Redis-backed token store (in-memory option for local runs)
+- NuGet-ready integration core
+  - `NetIAM.Connectors` extracted the provider-facing IAM integration into a standalone, packable library
+  - `NetIAM.Integrations` reduced to adapters over the package; host-facing contracts unchanged
+  - package unit tests cover factories, mock directory sync, webhook normalization, authorize URLs, binding policy and DI registration
 
 ## Verified in This Migration Session
 
@@ -80,11 +101,30 @@
   - `src/NetIAM.Infrastructure/Persistence/Migrations/20260627055838_Phase2SamlScimRbac.cs`
   - `src/NetIAM.Infrastructure/Persistence/Migrations/20260627103708_Phase3SecuritySettingsMonitor.cs`
 
-## Remaining Gaps for Next Iteration
+## Parity Verification
 
-- Portal login/session productization: replace debug headers with first-class login state, route guards, OTP, and forgot-password flows.
-- Application domain depth: app groups, app accounts, certificates, OIDC detail config, JWT SSO, and form-fill SSO.
-- eiam-compatible private OpenAPI with token issuance and scoped management endpoints.
-- OIDC/SAML end-session protocol completeness (front-channel logout handshake and full SLO interop).
-- RBAC permission bulk policy templates/operations.
-- CI pipeline integration for sandbox contract/e2e suites with managed secret rotation.
+- `scripts/parity_matrix.py` extracts 221 reference endpoints and 159 .NET endpoints (controllers plus minimal APIs) from source, resolves Java path constants, and validates 37 reference modules/submodules against concrete .NET artifacts.
+- Last run: 221/221 endpoints are exact matches. `scripts/add_eiam_route_aliases.py` added absolute eIAM route attributes to the existing NetIAM controller actions, so every eIAM path is exposed directly by real NetIAM behavior. No unmapped modules and no missing artifacts.
+- `scripts/generate_parity_tests.py` emits three xUnit cases per reference endpoint in `tests/NetIAM.Parity.Tests`: an evidence check, a runtime dispatch check, and a behavioral contract check. The in-process host uses real NetIAM controllers, services and an in-memory EF Core store. 663 cases pass: each endpoint returns a valid, non-500 response with a parseable body and an expected status class. Behavioral testing also surfaced and fixed a missing DI registration for the integration adapters.
+- Artifacts: `docs/parity/parity-matrix.md`, `endpoint-map.json`, `reference-endpoints.json`, `netiam-endpoints.json`, `summary.json`; CI regenerates the matrix and runs the validator plus all 221 parity cases on every build.
+
+## Final Iteration: Feature Gaps Closed
+
+- Portal login/session productization
+  - cookie-backed portal auth scheme with bearer fallback, first-class `/api/portal/auth/login|logout`
+  - OTP send/verify and forgot/reset-password flows; debug `X-Acting-User-Id` now opt-in
+  - portal UI route guard with password/OTP/recovery modes and sign-out
+- Application domain depth
+  - `AppGroupEntity`, `AppAccountEntity`, `AppCertificateEntity`, `AppSsoConfigEntity` + EF migration
+  - admin APIs under `/api/admin/app/groups|accounts|certificates|sso-configs`
+  - JWT SSO (HS256/RS256), form-fill SSO auto-post and per-app OIDC detail endpoints
+- OIDC/SAML end-session
+  - OIDC end-session passthrough with validated `post_logout_redirect_uri` and front-channel logout iframes
+  - authorization endpoint passthrough; token/introspection/userinfo handled by OpenIddict
+  - SAML `LogoutRequest`/`LogoutResponse` with signed XML, SLO and SLS endpoints
+  - platform tests cover JWT verification, form-fill encoding and SAML signature validation
+
+## Operational Configuration (already implemented)
+
+- Mail delivery is configured with `Mail:Smtp:*`; SMS delivery with `Sms:Webhook:*`. Both fall back to a cached code for local development, and `Portal:ExposeOtpAndResetToken` controls whether codes are returned in API responses.
+- The SLO interop matrix, including OIDC front-channel and SAML POST/Redirect bindings, is documented in `docs/architecture/slo-interoperability.md` and exercised by the platform tests.

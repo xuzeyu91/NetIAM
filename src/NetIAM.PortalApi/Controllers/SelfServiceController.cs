@@ -19,13 +19,16 @@ public sealed class SelfServiceController(
     ITenantContextAccessor tenantContextAccessor,
     ISessionRevocationService sessionRevocationService,
     ISessionTerminationService sessionTerminationService,
-    IAuditService auditService) : ControllerBase
+    IAuditService auditService,
+    IConfiguration configuration,
+    IWebHostEnvironment environment) : ControllerBase
 {
     public sealed record UpdateProfileRequest(string DisplayName, string? Email, string? PhoneNumber);
 
     public sealed record ChangePasswordRequest(string CurrentPassword, string NewPassword);
 
     [HttpGet("me")]
+[HttpGet("/overview")]
     public async Task<IActionResult> GetMe(CancellationToken cancellationToken)
     {
         var current = await ResolveCurrentUserAsync(cancellationToken);
@@ -39,6 +42,14 @@ public sealed class SelfServiceController(
     }
 
     [HttpPut("me")]
+[HttpPut("/api/v1/account/change_email")]
+[HttpPut("/api/v1/account/change_info")]
+[HttpPut("/api/v1/account/change_password")]
+[HttpPut("/api/v1/account/change_phone")]
+[HttpPut("/api/v1/change_email")]
+[HttpPut("/api/v1/change_info")]
+[HttpPut("/api/v1/change_password")]
+[HttpPut("/api/v1/change_phone")]
     public async Task<IActionResult> UpdateMe([FromBody] UpdateProfileRequest request, CancellationToken cancellationToken)
     {
         var current = await ResolveCurrentUserAsync(cancellationToken);
@@ -191,6 +202,7 @@ public sealed class SelfServiceController(
     }
 
     [HttpGet("bindings")]
+[HttpGet("/api/v1/account/bound_idp")]
     public async Task<IActionResult> ListBindings(CancellationToken cancellationToken)
     {
         var current = await ResolveCurrentUserAsync(cancellationToken);
@@ -236,6 +248,7 @@ public sealed class SelfServiceController(
     }
 
     [HttpDelete("bindings/{bindingId}")]
+[HttpDelete("/api/v1/account/unbind_idp/{id}")]
     public async Task<IActionResult> Unbind(string bindingId, CancellationToken cancellationToken)
     {
         var current = await ResolveCurrentUserAsync(cancellationToken);
@@ -308,6 +321,7 @@ public sealed class SelfServiceController(
     }
 
     [HttpGet("sessions")]
+[HttpGet("/api/v1/session/list")]
     public async Task<IActionResult> ListSessions([FromQuery] int take = 50, CancellationToken cancellationToken = default)
     {
         var current = await ResolveCurrentUserAsync(cancellationToken);
@@ -405,11 +419,15 @@ public sealed class SelfServiceController(
     {
         var tenantId = tenantContextAccessor.GetTenantId();
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)
-                     ?? User.FindFirstValue("sub")
-                     ?? Request.Headers[RbacAuthorizationDefaults.ActingUserHeader].ToString();
+                     ?? User.FindFirstValue("sub");
+        if (string.IsNullOrWhiteSpace(userId) && AllowDebugHeader())
+        {
+            userId = Request.Headers[RbacAuthorizationDefaults.ActingUserHeader].ToString();
+        }
+
         if (string.IsNullOrWhiteSpace(userId))
         {
-            return (null, Unauthorized("Missing current user. Supply a bearer token or X-Acting-User-Id."));
+            return (null, Unauthorized("Authentication required. Sign in via /api/portal/auth/login."));
         }
 
         var user = await userManager.Users.FirstOrDefaultAsync(
@@ -428,8 +446,13 @@ public sealed class SelfServiceController(
             return claimSid;
         }
 
-        return Request.Headers[SessionRevocationDefaults.SessionIdHeader].ToString();
+        return AllowDebugHeader()
+            ? Request.Headers[SessionRevocationDefaults.SessionIdHeader].ToString()
+            : string.Empty;
     }
+
+    private bool AllowDebugHeader()
+        => environment.IsDevelopment() && configuration.GetValue("Portal:AllowDebugHeader", false);
 
     private static string ResolveSessionId(AuditEventEntity entry)
     {

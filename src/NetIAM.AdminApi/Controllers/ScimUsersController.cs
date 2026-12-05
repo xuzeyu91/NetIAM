@@ -29,6 +29,9 @@ public sealed class ScimUsersController(UserManager<NetIamIdentityUser> userMana
     public sealed record ScimPatchOperation(string Op, string? Path, JsonElement Value);
 
     [HttpGet]
+[HttpGet("/api/v1/account/user/batch_get")]
+[HttpGet("/api/v1/account/user/list")]
+[HttpGet("/api/v1/account/user/{id}")]
     public async Task<IActionResult> List(
         [FromQuery] int startIndex = 1,
         [FromQuery] int count = 50,
@@ -72,6 +75,7 @@ public sealed class ScimUsersController(UserManager<NetIamIdentityUser> userMana
     }
 
     [HttpPost]
+[HttpPost("/api/v1/account/user/create")]
     public async Task<IActionResult> Create([FromBody] ScimCreateUserRequest request, CancellationToken cancellationToken)
     {
         var tenantId = ResolveTenantId();
@@ -105,6 +109,7 @@ public sealed class ScimUsersController(UserManager<NetIamIdentityUser> userMana
     }
 
     [HttpPut("{id}")]
+[HttpPut("/api/v1/account/user/update")]
     public async Task<IActionResult> Replace(string id, [FromBody] ScimCreateUserRequest request, CancellationToken cancellationToken)
     {
         var tenantId = ResolveTenantId();
@@ -206,6 +211,7 @@ public sealed class ScimUsersController(UserManager<NetIamIdentityUser> userMana
     }
 
     [HttpDelete("{id}")]
+[HttpDelete("/api/v1/account/user/delete/{id}")]
     public async Task<IActionResult> Delete(string id, CancellationToken cancellationToken)
     {
         var tenantId = ResolveTenantId();

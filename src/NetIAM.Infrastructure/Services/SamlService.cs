@@ -23,6 +23,21 @@ public interface ISamlService
     Task<SamlSsoResponse> BuildSsoResponseAsync(SamlSsoRequest request, CancellationToken cancellationToken = default);
 
     Task<string> BuildHttpPostHtmlAsync(SamlSsoRequest request, CancellationToken cancellationToken = default);
+
+    Task<string> BuildLogoutRequestHtmlAsync(
+        string tenantId,
+        string serviceProviderCode,
+        string userId,
+        string? sessionIndex,
+        string? relayState,
+        CancellationToken cancellationToken = default);
+
+    Task<string> BuildLogoutResponseHtmlAsync(
+        string tenantId,
+        string serviceProviderCode,
+        string? inResponseTo,
+        string? relayState,
+        CancellationToken cancellationToken = default);
 }
 
 public sealed class SamlService(
@@ -211,6 +226,104 @@ public sealed class SamlService(
                 </body>
                 </html>
                 """;
+    }
+
+    public async Task<string> BuildLogoutRequestHtmlAsync(
+        string tenantId,
+        string serviceProviderCode,
+        string userId,
+        string? sessionIndex,
+        string? relayState,
+        CancellationToken cancellationToken = default)
+    {
+        var serviceProvider = await ResolveSpAsync(tenantId, serviceProviderCode, cancellationToken);
+        if (string.IsNullOrWhiteSpace(serviceProvider.SingleLogoutServiceUrl))
+        {
+            throw new InvalidOperationException($"SAML service provider {serviceProviderCode} has no SingleLogoutServiceUrl.");
+        }
+
+        var user = await userManager.Users
+            .FirstOrDefaultAsync(x => x.TenantId == tenantId && x.Id == userId && !x.IsDeleted, cancellationToken)
+            ?? throw new InvalidOperationException($"User not found for SAML logout: {userId}.");
+
+        var nameId = string.IsNullOrWhiteSpace(user.ExternalId) ? user.UserName! : user.ExternalId;
+        var logoutRequest = SamlLogoutMessageBuilder.BuildLogoutRequest(
+            $"_{Guid.NewGuid():N}",
+            $"netiam:{tenantId}:idp",
+            serviceProvider.SingleLogoutServiceUrl,
+            serviceProvider.NameIdFormat,
+            nameId,
+            sessionIndex,
+            DateTimeOffset.UtcNow.ToString("o"),
+            SamlProtocol,
+            SamlAssertion);
+
+        var encoded = await EncodeSignedXml(logoutRequest, "LogoutRequest", SamlProtocol, tenantId, cancellationToken);
+        return SamlLogoutMessageBuilder.BuildAutoPostForm(
+            serviceProvider.SingleLogoutServiceUrl,
+            "SAMLRequest",
+            encoded,
+            relayState ?? serviceProvider.RelayStateDefault ?? string.Empty,
+            "NetIAM SAML Logout");
+    }
+
+    public async Task<string> BuildLogoutResponseHtmlAsync(
+        string tenantId,
+        string serviceProviderCode,
+        string? inResponseTo,
+        string? relayState,
+        CancellationToken cancellationToken = default)
+    {
+        var serviceProvider = await ResolveSpAsync(tenantId, serviceProviderCode, cancellationToken);
+        if (string.IsNullOrWhiteSpace(serviceProvider.SingleLogoutServiceUrl))
+        {
+            throw new InvalidOperationException($"SAML service provider {serviceProviderCode} has no SingleLogoutServiceUrl.");
+        }
+
+        var response = SamlLogoutMessageBuilder.BuildLogoutResponse(
+            $"_{Guid.NewGuid():N}",
+            $"netiam:{tenantId}:idp",
+            serviceProvider.SingleLogoutServiceUrl,
+            inResponseTo,
+            "urn:oasis:names:tc:SAML:2.0:status:Success",
+            DateTimeOffset.UtcNow.ToString("o"),
+            SamlProtocol,
+            SamlAssertion);
+
+        var encoded = await EncodeSignedXml(response, "LogoutResponse", SamlProtocol, tenantId, cancellationToken);
+        return SamlLogoutMessageBuilder.BuildAutoPostForm(
+            serviceProvider.SingleLogoutServiceUrl,
+            "SAMLResponse",
+            encoded,
+            relayState ?? serviceProvider.RelayStateDefault ?? string.Empty,
+            "NetIAM SAML Logout Response");
+    }
+
+    private async Task<SamlServiceProviderEntity> ResolveSpAsync(
+        string tenantId,
+        string serviceProviderCode,
+        CancellationToken cancellationToken)
+        => await dbContext.SamlServiceProviders.FirstOrDefaultAsync(
+                x => x.TenantId == tenantId
+                     && x.Code == serviceProviderCode
+                     && x.Enabled
+                     && !x.IsDeleted,
+                cancellationToken)
+            ?? throw new InvalidOperationException($"SAML service provider not found: {serviceProviderCode}.");
+
+    private async Task<string> EncodeSignedXml(
+        XElement payload,
+        string elementName,
+        string namespaceUri,
+        string tenantId,
+        CancellationToken cancellationToken)
+    {
+        var certificateSet = await samlCertificateService.GetSigningCertificateSetAsync(tenantId, cancellationToken);
+        return SamlLogoutMessageBuilder.EncodeSigned(
+            payload,
+            elementName,
+            namespaceUri,
+            certificateSet.ActiveCertificate);
     }
 
     private static XmlDocument ToXmlDocument(XDocument document)

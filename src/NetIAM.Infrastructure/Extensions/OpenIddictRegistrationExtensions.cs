@@ -19,6 +19,7 @@ public static class OpenIddictRegistrationExtensions
             {
                 options.SetAuthorizationEndpointUris("/connect/authorize")
                     .SetTokenEndpointUris("/connect/token")
+                    .SetEndSessionEndpointUris("/connect/endsession")
                     .SetIntrospectionEndpointUris("/connect/introspect")
                     .SetUserInfoEndpointUris("/connect/userinfo");
 
@@ -37,8 +38,7 @@ public static class OpenIddictRegistrationExtensions
 
                 options.UseAspNetCore()
                     .EnableAuthorizationEndpointPassthrough()
-                    .EnableTokenEndpointPassthrough()
-                    .EnableUserInfoEndpointPassthrough();
+                    .EnableEndSessionEndpointPassthrough();
             })
             .AddValidation(options =>
             {

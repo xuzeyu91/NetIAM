@@ -20,6 +20,10 @@ public sealed class UserGroupsController(
 
     [HttpGet]
     [RequirePermission("group.read")]
+[HttpGet("/api/v1/user_group")]
+[HttpGet("/api/v1/user_group/get/{id}")]
+[HttpGet("/api/v1/user_group/list")]
+[HttpGet("/api/v1/user_group/{id}/member_list")]
     public async Task<IActionResult> List(CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();
@@ -88,6 +92,8 @@ public sealed class UserGroupsController(
 
     [HttpPost]
     [RequirePermission("group.write")]
+[HttpPost("/api/v1/user_group/add_member/{id}")]
+[HttpPost("/api/v1/user_group/create")]
     public async Task<IActionResult> Create([FromBody] CreateUserGroupRequest request, CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();
@@ -134,6 +140,7 @@ public sealed class UserGroupsController(
 
     [HttpPut("{id}")]
     [RequirePermission("group.write")]
+[HttpPut("/api/v1/user_group/update")]
     public async Task<IActionResult> Update(string id, [FromBody] UpdateUserGroupRequest request, CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();
@@ -251,6 +258,8 @@ public sealed class UserGroupsController(
 
     [HttpDelete("{id}")]
     [RequirePermission("group.write")]
+[HttpDelete("/api/v1/user_group/delete/{id}")]
+[HttpDelete("/api/v1/user_group/remove_member/{id}")]
     public async Task<IActionResult> Delete(string id, CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();

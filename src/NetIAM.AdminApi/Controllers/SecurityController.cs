@@ -199,6 +199,8 @@ public sealed class SecurityController(
 
     [HttpDelete("administrators/{userId}")]
     [RequirePermission("security.write")]
+[HttpDelete("/api/v1/account/user/batch_delete")]
+[HttpDelete("/api/v1/account/user/unbind_idp")]
     public async Task<IActionResult> RemoveAdministrator(string userId, CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();

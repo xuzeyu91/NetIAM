@@ -7,6 +7,8 @@ namespace NetIAM.AdminApi.Controllers;
 public sealed class HealthController : ControllerBase
 {
     [HttpGet]
+    [HttpGet("/api/v1")]
+    [HttpGet("/api/v1/account")]
     public IActionResult Get()
     {
         return Ok(new

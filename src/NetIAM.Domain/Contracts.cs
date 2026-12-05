@@ -12,7 +12,8 @@ public sealed record ExternalAuthCallback(
     string ProviderCode,
     string AuthorizationCode,
     string State,
-    string? RedirectUri = null);
+    string? RedirectUri = null,
+    string? LoginHint = null);
 
 public sealed record ExternalUserProfile(
     string OpenId,

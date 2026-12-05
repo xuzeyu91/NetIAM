@@ -33,14 +33,32 @@ builder.Services.AddOpenTelemetry()
     });
 
 builder.Services.AddNetIamInfrastructure(builder.Configuration);
+builder.Services.AddSingleton<NetIAM.Connectors.Abstractions.IAuthCodeDelivery, PortalAuthCodeDelivery>();
 builder.Services.AddNetIamIntegrations();
 builder.Services.AddNetIamOpenIddictValidation(builder.Configuration);
 builder.Services.AddScoped<IExternalAuthStateStore, ExternalAuthStateStore>();
+builder.Services.AddScoped<IPortalSignInService, PortalSignInService>();
 
 builder.Services.AddAuthentication(options =>
 {
-    options.DefaultAuthenticateScheme = OpenIddictValidationAspNetCoreDefaults.AuthenticationScheme;
-    options.DefaultChallengeScheme = OpenIddictValidationAspNetCoreDefaults.AuthenticationScheme;
+    options.DefaultAuthenticateScheme = "PortalAuth";
+    options.DefaultChallengeScheme = "PortalAuth";
+})
+.AddPolicyScheme("PortalAuth", "PortalAuth", options =>
+{
+    options.ForwardDefaultSelector = context =>
+        context.Request.Headers.ContainsKey("Authorization")
+            ? OpenIddictValidationAspNetCoreDefaults.AuthenticationScheme
+            : PortalSignInService.Scheme;
+})
+.AddCookie(PortalSignInService.Scheme, options =>
+{
+    options.Cookie.Name = "netiam.portal";
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+    options.ExpireTimeSpan = TimeSpan.FromHours(8);
+    options.SlidingExpiration = true;
 });
 builder.Services.AddAuthorization();
 

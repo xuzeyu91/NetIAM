@@ -33,6 +33,14 @@ public sealed class NetIamDbContext(DbContextOptions<NetIamDbContext> options)
 
     public DbSet<AppAccessPolicyEntity> AppAccessPolicies => Set<AppAccessPolicyEntity>();
 
+    public DbSet<AppGroupEntity> AppGroups => Set<AppGroupEntity>();
+
+    public DbSet<AppAccountEntity> AppAccounts => Set<AppAccountEntity>();
+
+    public DbSet<AppCertificateEntity> AppCertificates => Set<AppCertificateEntity>();
+
+    public DbSet<AppSsoConfigEntity> AppSsoConfigs => Set<AppSsoConfigEntity>();
+
     public DbSet<PermissionEntity> Permissions => Set<PermissionEntity>();
 
     public DbSet<RolePermissionEntity> RolePermissions => Set<RolePermissionEntity>();
@@ -314,6 +322,60 @@ public sealed class NetIamDbContext(DbContextOptions<NetIamDbContext> options)
             entity.Property(p => p.SubjectId).HasColumnName("subject_id").HasMaxLength(64).IsRequired();
             entity.Property(p => p.AllowAccess).HasColumnName("allow_access");
             entity.HasIndex(p => new { p.TenantId, p.AppId, p.SubjectType, p.SubjectId }).IsUnique();
+            ConfigureAuditedColumns(entity);
+        });
+
+        builder.Entity<AppGroupEntity>(entity =>
+        {
+            entity.ToTable("eiam_app_group");
+            entity.Property(p => p.TenantId).HasColumnName("tenant_id").HasMaxLength(64).IsRequired();
+            entity.Property(p => p.Code).HasColumnName("code_").HasMaxLength(128).IsRequired();
+            entity.Property(p => p.Name).HasColumnName("name_").HasMaxLength(128).IsRequired();
+            entity.Property(p => p.ParentId).HasColumnName("parent_id").HasMaxLength(64);
+            entity.Property(p => p.Description).HasColumnName("description_").HasMaxLength(512);
+            entity.HasIndex(p => new { p.TenantId, p.Code }).IsUnique();
+            ConfigureAuditedColumns(entity);
+        });
+
+        builder.Entity<AppAccountEntity>(entity =>
+        {
+            entity.ToTable("eiam_app_account");
+            entity.Property(p => p.TenantId).HasColumnName("tenant_id").HasMaxLength(64).IsRequired();
+            entity.Property(p => p.AppId).HasColumnName("app_id").HasMaxLength(64).IsRequired();
+            entity.Property(p => p.UserId).HasColumnName("user_id").HasMaxLength(64).IsRequired();
+            entity.Property(p => p.ExternalUserId).HasColumnName("external_user_id").HasMaxLength(128).IsRequired();
+            entity.Property(p => p.DisplayName).HasColumnName("display_name").HasMaxLength(128);
+            entity.Property(p => p.Enabled).HasColumnName("enabled_");
+            entity.HasIndex(p => new { p.TenantId, p.AppId, p.ExternalUserId }).IsUnique();
+            entity.HasIndex(p => new { p.TenantId, p.UserId });
+            ConfigureAuditedColumns(entity);
+        });
+
+        builder.Entity<AppCertificateEntity>(entity =>
+        {
+            entity.ToTable("eiam_app_certificate");
+            entity.Property(p => p.TenantId).HasColumnName("tenant_id").HasMaxLength(64).IsRequired();
+            entity.Property(p => p.AppId).HasColumnName("app_id").HasMaxLength(64).IsRequired();
+            entity.Property(p => p.Name).HasColumnName("name_").HasMaxLength(128).IsRequired();
+            entity.Property(p => p.CertificatePem).HasColumnName("certificate_pem").HasColumnType("text").IsRequired();
+            entity.Property(p => p.PrivateKeyPem).HasColumnName("private_key_pem").HasColumnType("text");
+            entity.Property(p => p.Thumbprint).HasColumnName("thumbprint").HasMaxLength(128);
+            entity.Property(p => p.NotBefore).HasColumnName("not_before");
+            entity.Property(p => p.NotAfter).HasColumnName("not_after");
+            entity.Property(p => p.IsActive).HasColumnName("is_active");
+            entity.HasIndex(p => new { p.TenantId, p.AppId, p.Name }).IsUnique();
+            ConfigureAuditedColumns(entity);
+        });
+
+        builder.Entity<AppSsoConfigEntity>(entity =>
+        {
+            entity.ToTable("eiam_app_sso_config");
+            entity.Property(p => p.TenantId).HasColumnName("tenant_id").HasMaxLength(64).IsRequired();
+            entity.Property(p => p.AppId).HasColumnName("app_id").HasMaxLength(64).IsRequired();
+            entity.Property(p => p.SsoMode).HasColumnName("sso_mode").HasConversion<int>();
+            entity.Property(p => p.ConfigJson).HasColumnName("config_").HasColumnType("jsonb").IsRequired();
+            entity.Property(p => p.Enabled).HasColumnName("enabled_");
+            entity.HasIndex(p => new { p.TenantId, p.AppId, p.SsoMode }).IsUnique();
             ConfigureAuditedColumns(entity);
         });
     }

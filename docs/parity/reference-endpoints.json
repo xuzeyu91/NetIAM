@@ -1,0 +1,1549 @@
+[
+  {
+    "module": "eiam-audit",
+    "method": "GET",
+    "path": "/api/v1/audit/list",
+    "source": "eiam-audit/src/main/java/cn/topiam/employee/audit/endpoint/AuditEndpoint.java",
+    "source_line": 70
+  },
+  {
+    "module": "eiam-audit",
+    "method": "GET",
+    "path": "/api/v1/audit/types/{user_type}",
+    "source": "eiam-audit/src/main/java/cn/topiam/employee/audit/endpoint/AuditEndpoint.java",
+    "source_line": 84
+  },
+  {
+    "module": "eiam-audit",
+    "method": "ANY",
+    "path": "/api/v1/audit",
+    "source": "eiam-audit/src/main/java/cn/topiam/employee/audit/endpoint/AuditEndpoint.java",
+    "source_line": 53
+  },
+  {
+    "module": "eiam-common",
+    "method": "GET",
+    "path": "/api/v1/storage/get",
+    "source": "eiam-common/src/main/java/cn/topiam/employee/common/storage/controller/StorageFileEndpoint.java",
+    "source_line": 100
+  },
+  {
+    "module": "eiam-common",
+    "method": "POST",
+    "path": "/api/v1/storage/upload",
+    "source": "eiam-common/src/main/java/cn/topiam/employee/common/storage/controller/StorageFileEndpoint.java",
+    "source_line": 72
+  },
+  {
+    "module": "eiam-common",
+    "method": "ANY",
+    "path": "/api/v1/storage",
+    "source": "eiam-common/src/main/java/cn/topiam/employee/common/storage/controller/StorageFileEndpoint.java",
+    "source_line": 45
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/session/current_status",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/CurrentSessionStatusEndpoint.java",
+    "source_line": 38
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/FrontendForwardController.java",
+    "source_line": 1
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/account/organization/get_root",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java",
+    "source_line": 160
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/account/organization/get_child",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java",
+    "source_line": 173
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/account/organization/search",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java",
+    "source_line": 186
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/account/organization/search/tree",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java",
+    "source_line": 199
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/account/organization/get/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java",
+    "source_line": 215
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/account/organization/batch_get",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java",
+    "source_line": 230
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/account/organization/create",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java",
+    "source_line": 62
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/account/organization/update",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java",
+    "source_line": 81
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/account/organization/enable/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java",
+    "source_line": 113
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/account/organization/disable/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java",
+    "source_line": 129
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/account/organization/move",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java",
+    "source_line": 147
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "path": "/api/v1/account/organization/delete/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java",
+    "source_line": 98
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/account/organization",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/OrganizationController.java",
+    "source_line": 51
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/account/user/list",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java",
+    "source_line": 81
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/account/user/notin_group_list",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java",
+    "source_line": 96
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/account/user/get/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java",
+    "source_line": 176
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/account/user/batch_get",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java",
+    "source_line": 189
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/account/user/param_check",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java",
+    "source_line": 268
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/account/user/login_audit/list",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java",
+    "source_line": 286
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/account/user/idp_bind",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java",
+    "source_line": 301
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/account/user/create",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java",
+    "source_line": 114
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/account/user/otp",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java",
+    "source_line": 330
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/account/user/update",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java",
+    "source_line": 130
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/account/user/enable/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java",
+    "source_line": 204
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/account/user/disable/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java",
+    "source_line": 221
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/account/user/reset_password",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java",
+    "source_line": 238
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/account/user/unlock/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java",
+    "source_line": 255
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "path": "/api/v1/account/user/delete/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java",
+    "source_line": 146
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "path": "/api/v1/account/user/batch_delete",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java",
+    "source_line": 162
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "path": "/api/v1/account/user/unbind_idp",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java",
+    "source_line": 318
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/account/user",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserController.java",
+    "source_line": 59
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/user_group/list",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserGroupController.java",
+    "source_line": 76
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/user_group/get/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserGroupController.java",
+    "source_line": 142
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/user_group/{id}/member_list",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserGroupController.java",
+    "source_line": 194
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/user_group/create",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserGroupController.java",
+    "source_line": 94
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/user_group/add_member/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserGroupController.java",
+    "source_line": 161
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/user_group/update",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserGroupController.java",
+    "source_line": 111
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "path": "/api/v1/user_group/delete/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserGroupController.java",
+    "source_line": 128
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "path": "/api/v1/user_group/remove_member/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserGroupController.java",
+    "source_line": 179
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/user_group",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserGroupController.java",
+    "source_line": 54
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/account/user",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/account/UserIdpBindController.java",
+    "source_line": 28
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/overview",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/analysis/AnalysisController.java",
+    "source_line": 58
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/authn/quantity",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/analysis/AnalysisController.java",
+    "source_line": 71
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/authn/hot_provider",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/analysis/AnalysisController.java",
+    "source_line": 83
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/authn/zone",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/analysis/AnalysisController.java",
+    "source_line": 93
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/app/visit_rank",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/analysis/AnalysisController.java",
+    "source_line": 106
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/app/list",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccessPolicyController.java",
+    "source_line": 65
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/app/create",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccessPolicyController.java",
+    "source_line": 83
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/app/enable/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccessPolicyController.java",
+    "source_line": 117
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/app/disable/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccessPolicyController.java",
+    "source_line": 134
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "path": "/api/v1/app/delete/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccessPolicyController.java",
+    "source_line": 100
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/app",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccessPolicyController.java",
+    "source_line": 42
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/app/list",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccountController.java",
+    "source_line": 64
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/app/create",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccountController.java",
+    "source_line": 82
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/app/activate_default/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccountController.java",
+    "source_line": 116
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/app/deactivate_default/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccountController.java",
+    "source_line": 133
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "path": "/api/v1/app/delete/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccountController.java",
+    "source_line": 99
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/app",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppAccountController.java",
+    "source_line": 41
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/app/list",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppCertController.java",
+    "source_line": 60
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/app",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppCertController.java",
+    "source_line": 38
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/app/list",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppController.java",
+    "source_line": 68
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/app/get/config/{appId}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppController.java",
+    "source_line": 132
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/app/get/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppController.java",
+    "source_line": 162
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/app/create",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppController.java",
+    "source_line": 86
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/app/update",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppController.java",
+    "source_line": 103
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/app/save/config",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppController.java",
+    "source_line": 119
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/app/enable/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppController.java",
+    "source_line": 179
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/app/disable/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppController.java",
+    "source_line": 196
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "path": "/api/v1/app/delete/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppController.java",
+    "source_line": 149
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/app",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppController.java",
+    "source_line": 46
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/app/list",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppGroupController.java",
+    "source_line": 72
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/app/get/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppGroupController.java",
+    "source_line": 137
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/app/{id}/app_list",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppGroupController.java",
+    "source_line": 169
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/app/create",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppGroupController.java",
+    "source_line": 90
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/app/update",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppGroupController.java",
+    "source_line": 107
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "path": "/api/v1/app/delete/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppGroupController.java",
+    "source_line": 124
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "path": "/api/v1/app/remove_association/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppGroupController.java",
+    "source_line": 154
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/app",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppGroupController.java",
+    "source_line": 50
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/app/list",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppTemplateController.java",
+    "source_line": 62
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/app/form_schema",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppTemplateController.java",
+    "source_line": 74
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/app",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/app/AppTemplateController.java",
+    "source_line": 41
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/authn/list",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/authn/IdentityProviderController.java",
+    "source_line": 66
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/authn/get/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/authn/IdentityProviderController.java",
+    "source_line": 116
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/authn/create",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/authn/IdentityProviderController.java",
+    "source_line": 85
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/authn/update",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/authn/IdentityProviderController.java",
+    "source_line": 102
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/authn/enable/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/authn/IdentityProviderController.java",
+    "source_line": 133
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/authn/disable/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/authn/IdentityProviderController.java",
+    "source_line": 150
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "path": "/api/v1/authn/delete/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/authn/IdentityProviderController.java",
+    "source_line": 167
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/authn",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/authn/IdentityProviderController.java",
+    "source_line": 55
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/identity_source/list",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java",
+    "source_line": 71
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/identity_source/get/config/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java",
+    "source_line": 143
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/identity_source/get/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java",
+    "source_line": 159
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/identity_source/create",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java",
+    "source_line": 90
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/identity_source/config_validator",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java",
+    "source_line": 232
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/identity_source/update",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java",
+    "source_line": 108
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/identity_source/save/config",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java",
+    "source_line": 126
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/identity_source/enable/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java",
+    "source_line": 178
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/identity_source/disable/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java",
+    "source_line": 197
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "path": "/api/v1/identity_source/delete/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java",
+    "source_line": 216
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/identity_source",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceController.java",
+    "source_line": 50
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/identity_source/record_list",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceEventController.java",
+    "source_line": 60
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/identity_source",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceEventController.java",
+    "source_line": 38
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/identity_source/history_list",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceSyncController.java",
+    "source_line": 80
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/identity_source/record_list",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceSyncController.java",
+    "source_line": 96
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/identity_source/execute/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceSyncController.java",
+    "source_line": 67
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/identity_source",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/identitysource/IdentitySourceSyncController.java",
+    "source_line": 42
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/session/list",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/session/SessionManageEndpoint.java",
+    "source_line": 85
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "path": "/api/v1/session/remove",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/session/SessionManageEndpoint.java",
+    "source_line": 133
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/session",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/session/SessionManageEndpoint.java",
+    "source_line": 65
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/setting/list",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/AdministratorController.java",
+    "source_line": 70
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/setting/get/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/AdministratorController.java",
+    "source_line": 190
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/setting/param_check",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/AdministratorController.java",
+    "source_line": 204
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/setting/create",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/AdministratorController.java",
+    "source_line": 89
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/setting/update",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/AdministratorController.java",
+    "source_line": 106
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/setting/enable/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/AdministratorController.java",
+    "source_line": 140
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/setting/disable/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/AdministratorController.java",
+    "source_line": 157
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/setting/reset_password",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/AdministratorController.java",
+    "source_line": 175
+  },
+  {
+    "module": "eiam-console",
+    "method": "DELETE",
+    "path": "/api/v1/setting/delete/{id}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/AdministratorController.java",
+    "source_line": 122
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/setting",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/AdministratorController.java",
+    "source_line": 48
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/setting/config",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/GeoIpLibraryController.java",
+    "source_line": 63
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/setting/get_location",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/GeoIpLibraryController.java",
+    "source_line": 112
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/setting/save",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/GeoIpLibraryController.java",
+    "source_line": 28
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/setting/disable",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/GeoIpLibraryController.java",
+    "source_line": 96
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/setting",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/GeoIpLibraryController.java",
+    "source_line": 42
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/setting/config",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/MailProviderController.java",
+    "source_line": 83
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/setting/test",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/MailProviderController.java",
+    "source_line": 116
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/setting/save",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/MailProviderController.java",
+    "source_line": 31
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/setting/disable",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/MailProviderController.java",
+    "source_line": 99
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/setting",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/MailProviderController.java",
+    "source_line": 44
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/setting/list",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/MailTemplateController.java",
+    "source_line": 65
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/setting/{type}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/MailTemplateController.java",
+    "source_line": 80
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/setting/save_custom/{type}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/MailTemplateController.java",
+    "source_line": 96
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/setting/disable_custom/{type}",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/MailTemplateController.java",
+    "source_line": 115
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/setting",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/MailTemplateController.java",
+    "source_line": 43
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/setting/security/basic/config",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SecurityBasicController.java",
+    "source_line": 59
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/setting/security/basic/save",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SecurityBasicController.java",
+    "source_line": 75
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/setting/security",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SecurityBasicController.java",
+    "source_line": 38
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/setting/config",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SecurityDefensePolicyController.java",
+    "source_line": 77
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/setting/save",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SecurityDefensePolicyController.java",
+    "source_line": 64
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/setting",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SecurityDefensePolicyController.java",
+    "source_line": 38
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/setting/security/config",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SecurityPasswordPolicyController.java",
+    "source_line": 62
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/setting/security/weak_password_lib",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SecurityPasswordPolicyController.java",
+    "source_line": 91
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/setting/security/save",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SecurityPasswordPolicyController.java",
+    "source_line": 77
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/setting/security",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SecurityPasswordPolicyController.java",
+    "source_line": 41
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/setting/config",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SmsProviderController.java",
+    "source_line": 102
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/setting/test",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SmsProviderController.java",
+    "source_line": 119
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/setting/save",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SmsProviderController.java",
+    "source_line": 32
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/setting/disable",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SmsProviderController.java",
+    "source_line": 71
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/setting",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SmsProviderController.java",
+    "source_line": 45
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/setting/list",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SmsTemplateController.java",
+    "source_line": 61
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/setting",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/SmsTemplateController.java",
+    "source_line": 40
+  },
+  {
+    "module": "eiam-console",
+    "method": "GET",
+    "path": "/api/v1/setting/config",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/StorageController.java",
+    "source_line": 94
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/setting/save",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/StorageController.java",
+    "source_line": 81
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/setting/disable",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/StorageController.java",
+    "source_line": 63
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1/setting",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/setting/StorageController.java",
+    "source_line": 38
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/prepare_change_phone",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/user/UserProfileController.java",
+    "source_line": 76
+  },
+  {
+    "module": "eiam-console",
+    "method": "POST",
+    "path": "/api/v1/prepare_change_email",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/user/UserProfileController.java",
+    "source_line": 100
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/change_info",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/user/UserProfileController.java",
+    "source_line": 51
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/change_password",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/user/UserProfileController.java",
+    "source_line": 64
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/change_phone",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/user/UserProfileController.java",
+    "source_line": 88
+  },
+  {
+    "module": "eiam-console",
+    "method": "PUT",
+    "path": "/api/v1/change_email",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/user/UserProfileController.java",
+    "source_line": 112
+  },
+  {
+    "module": "eiam-console",
+    "method": "ANY",
+    "path": "/api/v1",
+    "source": "eiam-console/src/main/java/cn/topiam/employee/console/controller/user/UserProfileController.java",
+    "source_line": 32
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "POST",
+    "path": "/api/v1/auth/access_token",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/authorization/AuthorizationEndpoint.java",
+    "source_line": 66
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "ANY",
+    "path": "/api/v1/auth",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/authorization/AuthorizationEndpoint.java",
+    "source_line": 44
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "GET",
+    "path": "/api/v1/account/app/account/list",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/AppAccountController.java",
+    "source_line": 63
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "POST",
+    "path": "/api/v1/account/app/account/create",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/AppAccountController.java",
+    "source_line": 77
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "DELETE",
+    "path": "/api/v1/account/app/account/delete/{id}",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/AppAccountController.java",
+    "source_line": 95
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "ANY",
+    "path": "/api/v1/account/app/account",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/AppAccountController.java",
+    "source_line": 40
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "GET",
+    "path": "/api/v1/account/organization/{parentId}/lst",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/OrganizationController.java",
+    "source_line": 139
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "GET",
+    "path": "/api/v1/account/organization/{id}",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/OrganizationController.java",
+    "source_line": 98
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "GET",
+    "path": "/api/v1/account/organization/{externalId}/id",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/OrganizationController.java",
+    "source_line": 166
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "POST",
+    "path": "/api/v1/account/organization/create",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/OrganizationController.java",
+    "source_line": 64
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "PUT",
+    "path": "/api/v1/account/organization/update",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/OrganizationController.java",
+    "source_line": 82
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "PUT",
+    "path": "/api/v1/account/organization/enable/{id}",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/OrganizationController.java",
+    "source_line": 113
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "PUT",
+    "path": "/api/v1/account/organization/disable/{id}",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/OrganizationController.java",
+    "source_line": 128
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "DELETE",
+    "path": "/api/v1/account/organization/delete/{id}",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/OrganizationController.java",
+    "source_line": 98
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "ANY",
+    "path": "/api/v1/account/organization",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/OrganizationController.java",
+    "source_line": 41
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "GET",
+    "path": "/api/v1/account/user/list",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/UserController.java",
+    "source_line": 65
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "GET",
+    "path": "/api/v1/account/user/{id}",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/UserController.java",
+    "source_line": 78
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "GET",
+    "path": "/api/v1/account/user/user_id",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/UserController.java",
+    "source_line": 93
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "POST",
+    "path": "/api/v1/account/user/create",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/UserController.java",
+    "source_line": 112
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "PUT",
+    "path": "/api/v1/account/user/update",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/UserController.java",
+    "source_line": 128
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "PUT",
+    "path": "/api/v1/account/user/enable/{id}",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/UserController.java",
+    "source_line": 158
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "PUT",
+    "path": "/api/v1/account/user/disable/{id}",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/UserController.java",
+    "source_line": 174
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "DELETE",
+    "path": "/api/v1/account/user/delete/{id}",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/UserController.java",
+    "source_line": 144
+  },
+  {
+    "module": "eiam-openapi",
+    "method": "ANY",
+    "path": "/api/v1/account/user",
+    "source": "eiam-openapi/src/main/java/cn/topiam/employee/openapi/endpoint/UserController.java",
+    "source_line": 43
+  },
+  {
+    "module": "eiam-portal",
+    "method": "GET",
+    "path": "/api/v1/account/bound_idp",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AccountController.java",
+    "source_line": 175
+  },
+  {
+    "module": "eiam-portal",
+    "method": "POST",
+    "path": "/api/v1/account/prepare_change_password",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AccountController.java",
+    "source_line": 70
+  },
+  {
+    "module": "eiam-portal",
+    "method": "POST",
+    "path": "/api/v1/account/prepare_change_phone",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AccountController.java",
+    "source_line": 94
+  },
+  {
+    "module": "eiam-portal",
+    "method": "POST",
+    "path": "/api/v1/account/prepare_change_email",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AccountController.java",
+    "source_line": 118
+  },
+  {
+    "module": "eiam-portal",
+    "method": "PUT",
+    "path": "/api/v1/account/change_info",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AccountController.java",
+    "source_line": 57
+  },
+  {
+    "module": "eiam-portal",
+    "method": "PUT",
+    "path": "/api/v1/account/change_password",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AccountController.java",
+    "source_line": 82
+  },
+  {
+    "module": "eiam-portal",
+    "method": "PUT",
+    "path": "/api/v1/account/change_phone",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AccountController.java",
+    "source_line": 106
+  },
+  {
+    "module": "eiam-portal",
+    "method": "PUT",
+    "path": "/api/v1/account/change_email",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AccountController.java",
+    "source_line": 130
+  },
+  {
+    "module": "eiam-portal",
+    "method": "DELETE",
+    "path": "/api/v1/account/unbind_idp/{id}",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AccountController.java",
+    "source_line": 187
+  },
+  {
+    "module": "eiam-portal",
+    "method": "ANY",
+    "path": "/api/v1/account",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AccountController.java",
+    "source_line": 47
+  },
+  {
+    "module": "eiam-portal",
+    "method": "GET",
+    "path": "/api/v1/app/{appId}",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AppAccountController.java",
+    "source_line": 62
+  },
+  {
+    "module": "eiam-portal",
+    "method": "POST",
+    "path": "/api/v1/app/create",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AppAccountController.java",
+    "source_line": 78
+  },
+  {
+    "module": "eiam-portal",
+    "method": "PUT",
+    "path": "/api/v1/app/activate_default/{id}",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AppAccountController.java",
+    "source_line": 94
+  },
+  {
+    "module": "eiam-portal",
+    "method": "PUT",
+    "path": "/api/v1/app/deactivate_default/{id}",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AppAccountController.java",
+    "source_line": 111
+  },
+  {
+    "module": "eiam-portal",
+    "method": "DELETE",
+    "path": "/api/v1/app/delete/{id}",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AppAccountController.java",
+    "source_line": 128
+  },
+  {
+    "module": "eiam-portal",
+    "method": "ANY",
+    "path": "/api/v1/app",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AppAccountController.java",
+    "source_line": 40
+  },
+  {
+    "module": "eiam-portal",
+    "method": "GET",
+    "path": "/api/v1/app/count",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AppController.java",
+    "source_line": 60
+  },
+  {
+    "module": "eiam-portal",
+    "method": "GET",
+    "path": "/api/v1/app/list",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AppController.java",
+    "source_line": 77
+  },
+  {
+    "module": "eiam-portal",
+    "method": "GET",
+    "path": "/api/v1/app/group_list",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AppController.java",
+    "source_line": 90
+  },
+  {
+    "module": "eiam-portal",
+    "method": "ANY",
+    "path": "/api/v1/app",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/AppController.java",
+    "source_line": 40
+  },
+  {
+    "module": "eiam-portal",
+    "method": "GET",
+    "path": "/api/v1/session/current_user",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/CurrentUserEndpoint.java",
+    "source_line": 36
+  },
+  {
+    "module": "eiam-portal",
+    "method": "GET",
+    "path": "/",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/FrontendForwardController.java",
+    "source_line": 1
+  },
+  {
+    "module": "eiam-portal",
+    "method": "GET",
+    "path": "/api/v1/session/list",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/SessionManageEndpoint.java",
+    "source_line": 90
+  },
+  {
+    "module": "eiam-portal",
+    "method": "DELETE",
+    "path": "/api/v1/session/remove",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/SessionManageEndpoint.java",
+    "source_line": 117
+  },
+  {
+    "module": "eiam-portal",
+    "method": "ANY",
+    "path": "/api/v1/session",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/SessionManageEndpoint.java",
+    "source_line": 60
+  },
+  {
+    "module": "eiam-portal",
+    "method": "ANY",
+    "path": "/config",
+    "source": "eiam-portal/src/main/java/cn/topiam/employee/portal/controller/login/LoginConfigController.java",
+    "source_line": 32
+  },
+  {
+    "module": "eiam-synchronizer",
+    "method": "ANY",
+    "path": "/{code}",
+    "source": "eiam-synchronizer/src/main/java/cn/topiam/employee/synchronizer/endpoint/IdentitySourceEventReceiveEndpoint.java",
+    "source_line": 62
+  }
+]

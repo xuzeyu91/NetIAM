@@ -14,6 +14,10 @@ public sealed class AuditController(
 {
     [HttpGet]
     [RequirePermission("audit.read")]
+[HttpGet("/api/v1/account/user/login_audit/list")]
+[HttpGet("/api/v1/audit")]
+[HttpGet("/api/v1/audit/list")]
+[HttpGet("/api/v1/audit/types/{user_type}")]
     public async Task<IActionResult> List([FromQuery] int take = 100, CancellationToken cancellationToken = default)
     {
         var tenantId = tenantContextAccessor.GetTenantId();

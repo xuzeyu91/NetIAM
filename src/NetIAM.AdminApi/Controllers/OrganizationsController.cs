@@ -27,6 +27,16 @@ public sealed class OrganizationsController(
 
     [HttpGet]
     [RequirePermission("organization.read")]
+[HttpGet("/api/v1/account/organization")]
+[HttpGet("/api/v1/account/organization/batch_get")]
+[HttpGet("/api/v1/account/organization/get/{id}")]
+[HttpGet("/api/v1/account/organization/get_child")]
+[HttpGet("/api/v1/account/organization/get_root")]
+[HttpGet("/api/v1/account/organization/search")]
+[HttpGet("/api/v1/account/organization/search/tree")]
+[HttpGet("/api/v1/account/organization/{externalId}/id")]
+[HttpGet("/api/v1/account/organization/{id}")]
+[HttpGet("/api/v1/account/organization/{parentId}/lst")]
     public async Task<IActionResult> List(CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();
@@ -40,6 +50,7 @@ public sealed class OrganizationsController(
 
     [HttpPost]
     [RequirePermission("organization.write")]
+[HttpPost("/api/v1/account/organization/create")]
     public async Task<IActionResult> Create([FromBody] CreateOrganizationRequest request, CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();
@@ -74,6 +85,10 @@ public sealed class OrganizationsController(
 
     [HttpPut("{id}")]
     [RequirePermission("organization.write")]
+[HttpPut("/api/v1/account/organization/disable/{id}")]
+[HttpPut("/api/v1/account/organization/enable/{id}")]
+[HttpPut("/api/v1/account/organization/move")]
+[HttpPut("/api/v1/account/organization/update")]
     public async Task<IActionResult> Update(string id, [FromBody] UpdateOrganizationRequest request, CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();
@@ -137,6 +152,7 @@ public sealed class OrganizationsController(
 
     [HttpDelete("{id}")]
     [RequirePermission("organization.write")]
+[HttpDelete("/api/v1/account/organization/delete/{id}")]
     public async Task<IActionResult> Delete(string id, CancellationToken cancellationToken)
     {
         var tenantId = tenantContextAccessor.GetTenantId();

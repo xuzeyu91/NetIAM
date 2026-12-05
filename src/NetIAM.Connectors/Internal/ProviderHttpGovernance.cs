@@ -2,8 +2,12 @@ using System.Collections.Concurrent;
 using System.Net;
 using System.Net.Http.Json;
 
-namespace NetIAM.Integrations.Internal;
+namespace NetIAM.Connectors.Internal;
 
+/// <summary>
+/// Shared outbound governance for third-party provider APIs: bounded retry with exponential
+/// backoff and jitter, Retry-After support and a minimum interval per provider key.
+/// </summary>
 internal static class ProviderHttpGovernance
 {
     private const int MaxAttempts = 4;

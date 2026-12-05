@@ -1,0 +1,2165 @@
+[
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/app-access-policies",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 30
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/app",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 32
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/app/count",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 33
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/app/form_schema",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 34
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/app/get/config/{appId}",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 35
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/app/get/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 36
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/app/list",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 37
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/app/{appId}",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 38
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/app/{id}/app_list",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 39
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/app/visit_rank",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 40
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/app-access-policies",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 102
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/app/create",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 104
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "api/admin/app-access-policies/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 148
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/app/activate_default/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 150
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/app/deactivate_default/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 151
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/app/disable/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 152
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/app/enable/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 153
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/app/save/config",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 154
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/app/update",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 155
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "api/admin/app-access-policies/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 203
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "/api/v1/app/delete/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 205
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "/api/v1/app/remove_association/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/AppAccessPoliciesController.cs",
+    "source_line": 206
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/app/groups",
+    "source": "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+    "source_line": 33
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/app/group_list",
+    "source": "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+    "source_line": 35
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/app/accounts",
+    "source": "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+    "source_line": 144
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/app/account",
+    "source": "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+    "source_line": 146
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/app/account/list",
+    "source": "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+    "source_line": 147
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/app/certificates",
+    "source": "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+    "source_line": 253
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/app/sso-configs",
+    "source": "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+    "source_line": 365
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/app/groups",
+    "source": "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+    "source_line": 47
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/app/accounts",
+    "source": "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+    "source_line": 167
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/account/app/account/create",
+    "source": "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+    "source_line": 169
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/app/certificates",
+    "source": "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+    "source_line": 268
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/app/certificates/{id}/activate",
+    "source": "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+    "source_line": 310
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "api/admin/app/groups/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+    "source_line": 85
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "api/admin/app/accounts/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+    "source_line": 202
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "api/admin/app/sso-configs",
+    "source": "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+    "source_line": 380
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "api/admin/app/groups/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+    "source_line": 117
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "api/admin/app/accounts/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+    "source_line": 231
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "/api/v1/account/app/account/delete/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+    "source_line": 233
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "api/admin/app/certificates/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+    "source_line": 343
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "api/admin/app/sso-configs/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/AppDepthController.cs",
+    "source_line": 426
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/apps",
+    "source": "src/NetIAM.AdminApi/Controllers/AppsController.cs",
+    "source_line": 20
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/apps",
+    "source": "src/NetIAM.AdminApi/Controllers/AppsController.cs",
+    "source_line": 32
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "api/admin/apps/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/AppsController.cs",
+    "source_line": 71
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "api/admin/apps/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/AppsController.cs",
+    "source_line": 104
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/audit",
+    "source": "src/NetIAM.AdminApi/Controllers/AuditController.cs",
+    "source_line": 15
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/user/login_audit/list",
+    "source": "src/NetIAM.AdminApi/Controllers/AuditController.cs",
+    "source_line": 17
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/audit",
+    "source": "src/NetIAM.AdminApi/Controllers/AuditController.cs",
+    "source_line": 18
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/audit/list",
+    "source": "src/NetIAM.AdminApi/Controllers/AuditController.cs",
+    "source_line": 19
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/audit/types/{user_type}",
+    "source": "src/NetIAM.AdminApi/Controllers/AuditController.cs",
+    "source_line": 20
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/health",
+    "source": "src/NetIAM.AdminApi/Controllers/HealthController.cs",
+    "source_line": 9
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1",
+    "source": "src/NetIAM.AdminApi/Controllers/HealthController.cs",
+    "source_line": 10
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account",
+    "source": "src/NetIAM.AdminApi/Controllers/HealthController.cs",
+    "source_line": 11
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/identity-providers",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentityProvidersController.cs",
+    "source_line": 32
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/identity-providers",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentityProvidersController.cs",
+    "source_line": 45
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "api/admin/identity-providers/{code}",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentityProvidersController.cs",
+    "source_line": 85
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "api/admin/identity-providers/{code}",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentityProvidersController.cs",
+    "source_line": 121
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/identity-sources",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+    "source_line": 37
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/identity_source",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+    "source_line": 39
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/identity_source/get/config/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+    "source_line": 40
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/identity_source/get/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+    "source_line": 41
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/identity_source/history_list",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+    "source_line": 42
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/identity_source/list",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+    "source_line": 43
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/identity_source/record_list",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+    "source_line": 44
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/identity-sources/{code}/sync-histories",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+    "source_line": 197
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/identity-sources/{code}/sync-records",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+    "source_line": 237
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/identity-sources",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+    "source_line": 56
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/identity_source/config_validator",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+    "source_line": 58
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/identity_source/create",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+    "source_line": 59
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/identity_source/execute/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+    "source_line": 60
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/identity-sources/{code}/sync",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+    "source_line": 188
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "api/admin/identity-sources/{code}",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+    "source_line": 110
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/identity_source/disable/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+    "source_line": 112
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/identity_source/enable/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+    "source_line": 113
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/identity_source/save/config",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+    "source_line": 114
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/identity_source/update",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+    "source_line": 115
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "api/admin/identity-sources/{code}",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+    "source_line": 161
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "/api/v1/identity_source/delete/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/IdentitySourcesController.cs",
+    "source_line": 163
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/organizations",
+    "source": "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs",
+    "source_line": 28
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/organization",
+    "source": "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs",
+    "source_line": 30
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/organization/batch_get",
+    "source": "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs",
+    "source_line": 31
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/organization/get/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs",
+    "source_line": 32
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/organization/get_child",
+    "source": "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs",
+    "source_line": 33
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/organization/get_root",
+    "source": "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs",
+    "source_line": 34
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/organization/search",
+    "source": "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs",
+    "source_line": 35
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/organization/search/tree",
+    "source": "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs",
+    "source_line": 36
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/organization/{externalId}/id",
+    "source": "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs",
+    "source_line": 37
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/organization/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs",
+    "source_line": 38
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/organization/{parentId}/lst",
+    "source": "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs",
+    "source_line": 39
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/organizations",
+    "source": "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs",
+    "source_line": 51
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/account/organization/create",
+    "source": "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs",
+    "source_line": 53
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "api/admin/organizations/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs",
+    "source_line": 86
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/account/organization/disable/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs",
+    "source_line": 88
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/account/organization/enable/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs",
+    "source_line": 89
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/account/organization/move",
+    "source": "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs",
+    "source_line": 90
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/account/organization/update",
+    "source": "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs",
+    "source_line": 91
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "api/admin/organizations/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs",
+    "source_line": 153
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "/api/v1/account/organization/delete/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/OrganizationsController.cs",
+    "source_line": 155
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/rbac/permissions",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 70
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/rbac/policy-templates",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 122
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/rbac/roles",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 171
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/rbac/users/{userId}/permissions",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 325
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/rbac/users/{userId}/roles",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 334
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/rbac/users/{userId}/grants",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 459
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/user",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 461
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/user/get/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 462
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/user/idp_bind",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 463
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/user/notin_group_list",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 464
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/user/param_check",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 465
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/user/user_id",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 466
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/rbac/permissions",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 79
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/rbac/permissions/bulk",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 96
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/rbac/policy-templates/{templateCode}/apply",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 133
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/rbac/roles",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 182
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/rbac/roles/{roleName}/permissions/{permissionCode}",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 257
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/rbac/roles/{roleName}/permissions/bulk",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 277
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/rbac/users/{userId}/roles/{roleName}",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 350
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/rbac/users/{userId}/grants",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 438
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/account/user/otp",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 440
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "api/admin/rbac/roles/{roleName}",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 214
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "api/admin/rbac/roles/{roleName}/permissions/{permissionCode}",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 305
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "api/admin/rbac/users/{userId}/roles/{roleName}",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 389
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "api/admin/rbac/users/{userId}/grants/{permissionCode}",
+    "source": "src/NetIAM.AdminApi/Controllers/RbacController.cs",
+    "source_line": 499
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/saml/service-providers",
+    "source": "src/NetIAM.AdminApi/Controllers/SamlServiceProvidersController.cs",
+    "source_line": 33
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/saml/service-providers",
+    "source": "src/NetIAM.AdminApi/Controllers/SamlServiceProvidersController.cs",
+    "source_line": 45
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "api/admin/saml/service-providers/{code}",
+    "source": "src/NetIAM.AdminApi/Controllers/SamlServiceProvidersController.cs",
+    "source_line": 92
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "scim/v2/Bulk",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimBulkController.cs",
+    "source_line": 32
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "scim/v2/Groups",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimGroupsController.cs",
+    "source_line": 21
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "scim/v2/Groups/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimGroupsController.cs",
+    "source_line": 54
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "scim/v2/Groups",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimGroupsController.cs",
+    "source_line": 72
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "scim/v2/Groups/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimGroupsController.cs",
+    "source_line": 88
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "scim/v2/Groups/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimGroupsController.cs",
+    "source_line": 187
+  },
+  {
+    "project": "src",
+    "method": "PATCH",
+    "path": "scim/v2/Groups/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimGroupsController.cs",
+    "source_line": 106
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/scim/tokens",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimTokensController.cs",
+    "source_line": 16
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/scim/tokens",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimTokensController.cs",
+    "source_line": 33
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "api/admin/scim/tokens/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimTokensController.cs",
+    "source_line": 57
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "scim/v2/Users",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs",
+    "source_line": 31
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/user/batch_get",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs",
+    "source_line": 32
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/user/list",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs",
+    "source_line": 33
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/user/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs",
+    "source_line": 34
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "scim/v2/Users/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs",
+    "source_line": 63
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "scim/v2/Users",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs",
+    "source_line": 77
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/account/user/create",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs",
+    "source_line": 78
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "scim/v2/Users/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs",
+    "source_line": 111
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/account/user/update",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs",
+    "source_line": 112
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "scim/v2/Users/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs",
+    "source_line": 213
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "/api/v1/account/user/delete/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs",
+    "source_line": 214
+  },
+  {
+    "project": "src",
+    "method": "PATCH",
+    "path": "scim/v2/Users/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/ScimUsersController.cs",
+    "source_line": 140
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/security/basic",
+    "source": "src/NetIAM.AdminApi/Controllers/SecurityController.cs",
+    "source_line": 52
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/security/password-policy",
+    "source": "src/NetIAM.AdminApi/Controllers/SecurityController.cs",
+    "source_line": 79
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/security/defense-policy",
+    "source": "src/NetIAM.AdminApi/Controllers/SecurityController.cs",
+    "source_line": 106
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/security/administrators",
+    "source": "src/NetIAM.AdminApi/Controllers/SecurityController.cs",
+    "source_line": 133
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/security/administrators/{userId}",
+    "source": "src/NetIAM.AdminApi/Controllers/SecurityController.cs",
+    "source_line": 167
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "api/admin/security/basic",
+    "source": "src/NetIAM.AdminApi/Controllers/SecurityController.cs",
+    "source_line": 61
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "api/admin/security/password-policy",
+    "source": "src/NetIAM.AdminApi/Controllers/SecurityController.cs",
+    "source_line": 88
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "api/admin/security/defense-policy",
+    "source": "src/NetIAM.AdminApi/Controllers/SecurityController.cs",
+    "source_line": 115
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "api/admin/security/administrators/{userId}",
+    "source": "src/NetIAM.AdminApi/Controllers/SecurityController.cs",
+    "source_line": 200
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "/api/v1/account/user/batch_delete",
+    "source": "src/NetIAM.AdminApi/Controllers/SecurityController.cs",
+    "source_line": 202
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "/api/v1/account/user/unbind_idp",
+    "source": "src/NetIAM.AdminApi/Controllers/SecurityController.cs",
+    "source_line": 203
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/monitor/sessions",
+    "source": "src/NetIAM.AdminApi/Controllers/SessionMonitorController.cs",
+    "source_line": 18
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/session",
+    "source": "src/NetIAM.AdminApi/Controllers/SessionMonitorController.cs",
+    "source_line": 21
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/session/current_status",
+    "source": "src/NetIAM.AdminApi/Controllers/SessionMonitorController.cs",
+    "source_line": 22
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/session/current_user",
+    "source": "src/NetIAM.AdminApi/Controllers/SessionMonitorController.cs",
+    "source_line": 23
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/monitor/sessions/{sessionId}/revoke",
+    "source": "src/NetIAM.AdminApi/Controllers/SessionMonitorController.cs",
+    "source_line": 75
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "/api/v1/session/remove",
+    "source": "src/NetIAM.AdminApi/Controllers/SessionMonitorController.cs",
+    "source_line": 20
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/v1/synchronizer/event/{code}",
+    "source": "src/NetIAM.AdminApi/Controllers/SynchronizerController.cs",
+    "source_line": 13
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/settings/message",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 45
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/setting",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 48
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/setting/get/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 49
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/setting/get_location",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 50
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/setting/list",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 51
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/setting/param_check",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 52
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/setting/security",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 53
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/setting/security/basic/config",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 54
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/setting/security/config",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 55
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/setting/security/weak_password_lib",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 56
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/setting/test",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 57
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/setting/{type}",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 58
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/storage",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 59
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/storage/get",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 60
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/config",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 61
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/settings/storage",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 99
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/setting/config",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 101
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/settings/geoip",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 127
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/setting/create",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 62
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/setting/save",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 63
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/setting/security/basic/save",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 64
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/setting/security/save",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 65
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/storage/upload",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 66
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "api/admin/settings/message",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 74
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/setting/disable",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 76
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/setting/disable/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 77
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/setting/disable_custom/{type}",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 78
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/setting/enable/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 79
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/setting/reset_password",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 80
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/setting/save_custom/{type}",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 81
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/setting/update",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 82
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "api/admin/settings/storage",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 109
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "api/admin/settings/geoip",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 136
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "/api/v1/setting/delete/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/SystemSettingsController.cs",
+    "source_line": 47
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/tenants",
+    "source": "src/NetIAM.AdminApi/Controllers/TenantsController.cs",
+    "source_line": 19
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/tenants",
+    "source": "src/NetIAM.AdminApi/Controllers/TenantsController.cs",
+    "source_line": 30
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "api/admin/tenants/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/TenantsController.cs",
+    "source_line": 66
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "api/admin/tenants/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/TenantsController.cs",
+    "source_line": 107
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/user-groups",
+    "source": "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs",
+    "source_line": 21
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/user_group",
+    "source": "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs",
+    "source_line": 23
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/user_group/get/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs",
+    "source_line": 24
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/user_group/list",
+    "source": "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs",
+    "source_line": 25
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/user_group/{id}/member_list",
+    "source": "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs",
+    "source_line": 26
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/user-groups/{id}/members",
+    "source": "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs",
+    "source_line": 55
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/user-groups",
+    "source": "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs",
+    "source_line": 93
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/user_group/add_member/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs",
+    "source_line": 95
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/user_group/create",
+    "source": "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs",
+    "source_line": 96
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "api/admin/user-groups/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs",
+    "source_line": 141
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/user_group/update",
+    "source": "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs",
+    "source_line": 143
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "api/admin/user-groups/{id}/members",
+    "source": "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs",
+    "source_line": 194
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "api/admin/user-groups/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs",
+    "source_line": 259
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "/api/v1/user_group/delete/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs",
+    "source_line": 261
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "/api/v1/user_group/remove_member/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/UserGroupsController.cs",
+    "source_line": 262
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/admin/users",
+    "source": "src/NetIAM.AdminApi/Controllers/UsersController.cs",
+    "source_line": 31
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/admin/users",
+    "source": "src/NetIAM.AdminApi/Controllers/UsersController.cs",
+    "source_line": 57
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "api/admin/users/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/UsersController.cs",
+    "source_line": 91
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/account/user/disable/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/UsersController.cs",
+    "source_line": 93
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/account/user/enable/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/UsersController.cs",
+    "source_line": 94
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/account/user/reset_password",
+    "source": "src/NetIAM.AdminApi/Controllers/UsersController.cs",
+    "source_line": 95
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/account/user/unlock/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/UsersController.cs",
+    "source_line": 96
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "api/admin/users/{id}",
+    "source": "src/NetIAM.AdminApi/Controllers/UsersController.cs",
+    "source_line": 129
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/sso/{appCode}/jwt",
+    "source": "src/NetIAM.AuthServer/Controllers/AppSsoController.cs",
+    "source_line": 16
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/sso/{appCode}/form-fill",
+    "source": "src/NetIAM.AuthServer/Controllers/AppSsoController.cs",
+    "source_line": 53
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/sso/{appCode}/oidc-details",
+    "source": "src/NetIAM.AuthServer/Controllers/AppSsoController.cs",
+    "source_line": 80
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/health",
+    "source": "src/NetIAM.AuthServer/Controllers/HealthController.cs",
+    "source_line": 9
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/auth/local-login",
+    "source": "src/NetIAM.AuthServer/Controllers/LocalAuthController.cs",
+    "source_line": 22
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/bootstrap/oidc/clients",
+    "source": "src/NetIAM.AuthServer/Controllers/OidcBootstrapController.cs",
+    "source_line": 17
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/connect/authorize",
+    "source": "src/NetIAM.AuthServer/Controllers/OidcController.cs",
+    "source_line": 36
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/auth",
+    "source": "src/NetIAM.AuthServer/Controllers/OidcController.cs",
+    "source_line": 38
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/authn",
+    "source": "src/NetIAM.AuthServer/Controllers/OidcController.cs",
+    "source_line": 39
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/authn/get/{id}",
+    "source": "src/NetIAM.AuthServer/Controllers/OidcController.cs",
+    "source_line": 40
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/authn/list",
+    "source": "src/NetIAM.AuthServer/Controllers/OidcController.cs",
+    "source_line": 41
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/authn/quantity",
+    "source": "src/NetIAM.AuthServer/Controllers/OidcController.cs",
+    "source_line": 42
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/authn/zone",
+    "source": "src/NetIAM.AuthServer/Controllers/OidcController.cs",
+    "source_line": 43
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/connect/endsession",
+    "source": "src/NetIAM.AuthServer/Controllers/OidcController.cs",
+    "source_line": 135
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/authn/create",
+    "source": "src/NetIAM.AuthServer/Controllers/OidcController.cs",
+    "source_line": 44
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/authn/disable/{id}",
+    "source": "src/NetIAM.AuthServer/Controllers/OidcController.cs",
+    "source_line": 45
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/authn/enable/{id}",
+    "source": "src/NetIAM.AuthServer/Controllers/OidcController.cs",
+    "source_line": 46
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/authn/update",
+    "source": "src/NetIAM.AuthServer/Controllers/OidcController.cs",
+    "source_line": 47
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "/api/v1/authn/delete/{id}",
+    "source": "src/NetIAM.AuthServer/Controllers/OidcController.cs",
+    "source_line": 37
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "saml2/metadata/{tenantId?}",
+    "source": "src/NetIAM.AuthServer/Controllers/SamlController.cs",
+    "source_line": 16
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "saml2/sso/{serviceProviderCode}",
+    "source": "src/NetIAM.AuthServer/Controllers/SamlController.cs",
+    "source_line": 28
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "saml2/slo/{serviceProviderCode}",
+    "source": "src/NetIAM.AuthServer/Controllers/SamlController.cs",
+    "source_line": 62
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "saml2/sls/{serviceProviderCode}",
+    "source": "src/NetIAM.AuthServer/Controllers/SamlController.cs",
+    "source_line": 117
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "saml2/sls/{serviceProviderCode}",
+    "source": "src/NetIAM.AuthServer/Controllers/SamlController.cs",
+    "source_line": 101
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "saml2/acs/{serviceProviderCode}",
+    "source": "src/NetIAM.AuthServer/Controllers/SamlController.cs",
+    "source_line": 180
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/auth/access_token",
+    "source": "src/NetIAM.OpenApi/OpenApiEndpoints.cs",
+    "source_line": 31
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/account/user/list",
+    "source": "src/NetIAM.OpenApi/OpenApiEndpoints.cs",
+    "source_line": 65
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/account/user/user_id",
+    "source": "src/NetIAM.OpenApi/OpenApiEndpoints.cs",
+    "source_line": 110
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/account/user/{id}",
+    "source": "src/NetIAM.OpenApi/OpenApiEndpoints.cs",
+    "source_line": 156
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/account/user/create",
+    "source": "src/NetIAM.OpenApi/OpenApiEndpoints.cs",
+    "source_line": 168
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/account/user/update",
+    "source": "src/NetIAM.OpenApi/OpenApiEndpoints.cs",
+    "source_line": 216
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "/account/user/delete/{id}",
+    "source": "src/NetIAM.OpenApi/OpenApiEndpoints.cs",
+    "source_line": 258
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/account/user/enable/{id}",
+    "source": "src/NetIAM.OpenApi/OpenApiEndpoints.cs",
+    "source_line": 291
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/account/user/disable/{id}",
+    "source": "src/NetIAM.OpenApi/OpenApiEndpoints.cs",
+    "source_line": 299
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/account/organization/{id}",
+    "source": "src/NetIAM.OpenApi/OpenApiEndpoints.cs",
+    "source_line": 312
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/account/organization/{externalId}/id",
+    "source": "src/NetIAM.OpenApi/OpenApiEndpoints.cs",
+    "source_line": 327
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/account/organization/{parentId}/lst",
+    "source": "src/NetIAM.OpenApi/OpenApiEndpoints.cs",
+    "source_line": 341
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/account/organization/create",
+    "source": "src/NetIAM.OpenApi/OpenApiEndpoints.cs",
+    "source_line": 358
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/account/organization/update",
+    "source": "src/NetIAM.OpenApi/OpenApiEndpoints.cs",
+    "source_line": 399
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "/account/organization/delete/{id}",
+    "source": "src/NetIAM.OpenApi/OpenApiEndpoints.cs",
+    "source_line": 422
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/health",
+    "source": "src/NetIAM.OpenApi/Program.cs",
+    "source_line": 48
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/authn/{provider}/{code}",
+    "source": "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs",
+    "source_line": 29
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/authn/hot_provider",
+    "source": "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs",
+    "source_line": 30
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/login/{provider}/{code}",
+    "source": "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs",
+    "source_line": 63
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/{code}",
+    "source": "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs",
+    "source_line": 64
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/login/bind",
+    "source": "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs",
+    "source_line": 157
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/account/prepare_change_email",
+    "source": "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs",
+    "source_line": 158
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/account/prepare_change_password",
+    "source": "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs",
+    "source_line": 159
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/account/prepare_change_phone",
+    "source": "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs",
+    "source_line": 160
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/prepare_change_email",
+    "source": "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs",
+    "source_line": 161
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "/api/v1/prepare_change_phone",
+    "source": "src/NetIAM.PortalApi/Controllers/ExternalAuthController.cs",
+    "source_line": 162
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/health",
+    "source": "src/NetIAM.PortalApi/Controllers/HealthController.cs",
+    "source_line": 9
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/portal/auth/code/send",
+    "source": "src/NetIAM.PortalApi/Controllers/PortalAuthController.cs",
+    "source_line": 42
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/portal/auth/login",
+    "source": "src/NetIAM.PortalApi/Controllers/PortalAuthController.cs",
+    "source_line": 90
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/portal/auth/logout",
+    "source": "src/NetIAM.PortalApi/Controllers/PortalAuthController.cs",
+    "source_line": 114
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/portal/auth/otp/send",
+    "source": "src/NetIAM.PortalApi/Controllers/PortalAuthController.cs",
+    "source_line": 124
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/portal/auth/otp/verify",
+    "source": "src/NetIAM.PortalApi/Controllers/PortalAuthController.cs",
+    "source_line": 149
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/portal/auth/forgot-password",
+    "source": "src/NetIAM.PortalApi/Controllers/PortalAuthController.cs",
+    "source_line": 176
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/portal/auth/reset-password",
+    "source": "src/NetIAM.PortalApi/Controllers/PortalAuthController.cs",
+    "source_line": 201
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/portal/me",
+    "source": "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+    "source_line": 30
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/overview",
+    "source": "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+    "source_line": 31
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/portal/apps",
+    "source": "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+    "source_line": 148
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/portal/bindings",
+    "source": "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+    "source_line": 204
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/account/bound_idp",
+    "source": "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+    "source_line": 205
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/portal/audit",
+    "source": "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+    "source_line": 289
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "api/portal/sessions",
+    "source": "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+    "source_line": 323
+  },
+  {
+    "project": "src",
+    "method": "GET",
+    "path": "/api/v1/session/list",
+    "source": "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+    "source_line": 324
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/portal/me/change-password",
+    "source": "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+    "source_line": 95
+  },
+  {
+    "project": "src",
+    "method": "POST",
+    "path": "api/portal/sessions/{sessionId}/revoke",
+    "source": "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+    "source_line": 364
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "api/portal/me",
+    "source": "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+    "source_line": 44
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/account/change_email",
+    "source": "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+    "source_line": 45
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/account/change_info",
+    "source": "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+    "source_line": 46
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/account/change_password",
+    "source": "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+    "source_line": 47
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/account/change_phone",
+    "source": "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+    "source_line": 48
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/change_email",
+    "source": "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+    "source_line": 49
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/change_info",
+    "source": "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+    "source_line": 50
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/change_password",
+    "source": "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+    "source_line": 51
+  },
+  {
+    "project": "src",
+    "method": "PUT",
+    "path": "/api/v1/change_phone",
+    "source": "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+    "source_line": 52
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "api/portal/bindings/{bindingId}",
+    "source": "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+    "source_line": 250
+  },
+  {
+    "project": "src",
+    "method": "DELETE",
+    "path": "/api/v1/account/unbind_idp/{id}",
+    "source": "src/NetIAM.PortalApi/Controllers/SelfServiceController.cs",
+    "source_line": 251
+  },
+  {
+    "project": "tests",
+    "method": "POST",
+    "path": "/api/v1/auth/access_token",
+    "source": "tests/NetIAM.Parity.Tests/RuntimeEndpointParityTests.cs",
+    "source_line": 101
+  }
+]

@@ -1,6 +1,9 @@
 # Build artifacts
 bin/
 obj/
+artifacts/
+.tools/
+__pycache__/
 
 # IDE files
 .vs/
